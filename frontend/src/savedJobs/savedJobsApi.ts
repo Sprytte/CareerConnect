@@ -8,6 +8,7 @@ export type SavedJob = {
   jobId: number
   savedAt: string | null // Local ISO date-time from the backend.
   job: Job | null // null when the posting was deleted after it was saved.
+  open: boolean // Decided by the backend: the posting still accepts applications.
 }
 
 export type SavedJobsResult =
@@ -62,6 +63,7 @@ function parseSavedJob(value: unknown): SavedJob | null {
     jobId: record.jobId,
     savedAt: typeof record.savedAt === 'string' ? record.savedAt : null,
     job,
+    open: job !== null && record.open === true,
   }
 }
 
@@ -85,7 +87,7 @@ export async function loadSavedJobs(signal: AbortSignal): Promise<SavedJobsResul
   return { status: 'ready', savedJobs: savedJobs as SavedJob[] }
 }
 
-async function change(jobId: number, method: 'PUT' | 'DELETE', signal?: AbortSignal): Promise<void> {
+async function change(jobId: number, method: 'POST' | 'DELETE', signal?: AbortSignal): Promise<void> {
   let response: Response
   try {
     response = await fetch(`${savedJobsUrl}/${jobId}`, {
@@ -102,11 +104,11 @@ async function change(jobId: number, method: 'PUT' | 'DELETE', signal?: AbortSig
   if (response.status === 403) {
     throw new SavedJobError('forbidden', 'Saved jobs are only available to job seeker accounts.')
   }
-  if (response.status === 400 && method === 'PUT') {
+  if (response.status === 400 && method === 'POST') {
     // The backend refuses archived postings, like it does for applications.
     throw new SavedJobError('closed', 'This job posting is closed, so it can no longer be saved.')
   }
-  if (response.status === 404 && method === 'PUT') {
+  if (response.status === 404 && method === 'POST') {
     throw new SavedJobError('not-found', 'This job posting is no longer available, so it could not be saved.')
   }
   if (response.status === 404 || response.status === 405) {
@@ -115,7 +117,7 @@ async function change(jobId: number, method: 'PUT' | 'DELETE', signal?: AbortSig
   if (!response.ok || response.redirected) {
     throw new SavedJobError(
       'failed',
-      method === 'PUT'
+      method === 'POST'
         ? 'We could not save this job. Please try again.'
         : 'We could not remove this job. Please try again.',
     )
@@ -123,7 +125,7 @@ async function change(jobId: number, method: 'PUT' | 'DELETE', signal?: AbortSig
 }
 
 export function saveJob(jobId: number, signal?: AbortSignal): Promise<void> {
-  return change(jobId, 'PUT', signal)
+  return change(jobId, 'POST', signal)
 }
 
 export function removeSavedJob(jobId: number, signal?: AbortSignal): Promise<void> {
@@ -134,10 +136,4 @@ export function savedJobErrorMessage(error: unknown): string {
   return error instanceof SavedJobError
     ? error.message
     : 'Something went wrong. Please try again.'
-}
-
-export function isOpen(job: Job, now: number): boolean {
-  if (job.archived) return false
-  const deadline = new Date(job.deadline).getTime()
-  return Number.isFinite(deadline) && deadline > now
 }

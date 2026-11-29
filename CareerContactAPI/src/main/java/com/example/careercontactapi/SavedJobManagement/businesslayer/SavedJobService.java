@@ -116,7 +116,18 @@ public class SavedJobService {
                         .dateCreated(posting.getDateCreated())
                         .deadline(posting.getDeadline())
                         .archived(posting.isArchived())
-                        .build()
+                        .build(),
+                acceptsApplications(posting)
         );
+    }
+
+    /**
+     * Same rule as applying: the posting exists, is not archived and its
+     * deadline has not passed. A posting without a deadline stays open.
+     */
+    static boolean acceptsApplications(JobPosting posting) {
+        return posting != null
+                && !posting.isArchived()
+                && (posting.getDeadline() == null || LocalDateTime.now().isBefore(posting.getDeadline()));
     }
 }

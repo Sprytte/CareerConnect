@@ -24,11 +24,14 @@ import java.util.List;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** Task 9.3: saved jobs are for job seeker accounts, end to end through security and the schema. */
+/**
+ * Integration test for task 9.3: saved jobs are for job seeker accounts, end to
+ * end through Spring Security, the controller, the service and the schema.
+ */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:sqlite:file:saved-job-role-tests?mode=memory&cache=shared",
         "spring.datasource.hikari.maximum-pool-size=1",
@@ -81,7 +84,7 @@ class SavedJobRoleTest {
         var session = signedInAs("auth0|recruiter", UserRole.RECRUITER);
 
         mvc.perform(get("/api/v1/account/saved-jobs").session(session)).andExpect(status().isForbidden());
-        mvc.perform(put("/api/v1/account/saved-jobs/1").session(session)).andExpect(status().isForbidden());
+        mvc.perform(post("/api/v1/account/saved-jobs/1").session(session)).andExpect(status().isForbidden());
         mvc.perform(delete("/api/v1/account/saved-jobs/1").session(session)).andExpect(status().isForbidden());
     }
 
@@ -92,7 +95,7 @@ class SavedJobRoleTest {
         mvc.perform(get("/api/v1/account/saved-jobs").session(session))
                 .andExpect(status().isOk())
                 .andExpect(content().json("[]"));
-        mvc.perform(put("/api/v1/account/saved-jobs/999999").session(session))
+        mvc.perform(post("/api/v1/account/saved-jobs/999999").session(session))
                 .andExpect(status().isNotFound());
     }
 }
