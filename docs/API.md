@@ -629,12 +629,14 @@ first, and `Cache-Control: no-store`. An account with nothing saved returns
 `job`, a `JobPostingResponseModel` as returned by the job posting endpoints.
 `job` is `null` when the posting was deleted after it was saved, so the entry
 can still be shown and removed. A posting archived after it was saved stays in
-the list with `job.archived` set to `true`.
+the list with `job.archived` set to `true`. Boolean `open` is `true` while the
+posting still accepts applications: it exists, is not archived and its
+deadline has not passed (the same rule as applying).
 
 ### Save a job
 
 ```http
-PUT /api/v1/account/saved-jobs/{jobId}
+POST /api/v1/account/saved-jobs/{jobId}
 ```
 
 No body. Returns `200 OK` with the saved-job object described above. Saving a
@@ -648,7 +650,8 @@ Returns `404 Not Found` when the job posting does not exist and
 DELETE /api/v1/account/saved-jobs/{jobId}
 ```
 
-Returns `204 No Content`, including when the job was not saved.
+Returns `204 No Content`, including when the job was not in the saved list, so
+nothing was deleted.
 
 ## Application endpoints
 

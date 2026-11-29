@@ -15,7 +15,8 @@ Built on main `08b1744`.
 - **Remove a saved job**: **Remove** on the saved jobs page. The card
   disappears only after the server confirms.
 - Open postings link to **Apply now**; archived postings and postings past
-  their deadline show "Applications closed". A posting deleted by the employer
+  their deadline show "Applications closed". The backend decides this and
+  sends it as `open` on each saved job. A posting deleted by the employer
   stays in the list, marked as no longer available, so it can still be removed.
 - **Job seekers only**: recruiter accounts see no **Save job** buttons, and the
   saved jobs page points them to their postings instead.
@@ -26,7 +27,7 @@ Tasks 9.1 and 9.2 (save and remove) were not on main, so this branch includes
 a small implementation in `SavedJobManagement` so the page works end to end:
 
 - `GET /api/v1/account/saved-jobs`
-- `PUT /api/v1/account/saved-jobs/{jobId}`
+- `POST /api/v1/account/saved-jobs/{jobId}`
 - `DELETE /api/v1/account/saved-jobs/{jobId}`
 
 All three derive the account from the session, require a job seeker account
@@ -55,10 +56,12 @@ If another implementation of 9.1/9.2 is merged instead, only
 
 Backend tests run with the Gradle build in CI:
 
-- `SavedJobServiceTest`: listing, saving, removing, idempotency, account
-  scoping, archived postings, and the controller's session and role checks.
+- `SavedJobServiceTest` (unit): listing, saving, removing, idempotency,
+  account scoping, archived postings and the `open` flag.
+- `SavedJobControllerTest` (unit): the controller's session and role checks.
 - `SavedJobRepositoryTest`: the `saved_jobs` table and its unique constraint.
-- `SavedJobRoleTest`: end to end through Spring Security and the schema; a
-  recruiter gets 403 on all three endpoints and a job seeker gets an empty list.
+- `SavedJobRoleTest` (integration): end to end through Spring Security and the
+  schema; a recruiter gets 403 on all three endpoints and a job seeker gets an
+  empty list.
 
 Acceptance tests are tracked in the acceptance criteria issue linked to #47.

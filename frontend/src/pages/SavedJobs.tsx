@@ -5,7 +5,7 @@ import { loginUrl, useSession } from '../auth/session'
 import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
 import {
-  isOpen, loadSavedJobs, removeSavedJob, SavedJobError, savedJobErrorMessage,
+  loadSavedJobs, removeSavedJob, SavedJobError, savedJobErrorMessage,
 } from '../savedJobs/savedJobsApi'
 import type { SavedJob, SavedJobsResult } from '../savedJobs/savedJobsApi'
 import '../styles/App.css'
@@ -38,9 +38,8 @@ function Notice({ title, children, action, error = false }: {
   )
 }
 
-function SavedJobCard({ saved, now, removing, disabled, onRemove }: {
+function SavedJobCard({ saved, removing, disabled, onRemove }: {
   saved: SavedJob
-  now: number
   removing: boolean
   disabled: boolean
   onRemove: () => void
@@ -96,7 +95,7 @@ function SavedJobCard({ saved, now, removing, disabled, onRemove }: {
       </div>
 
       <div className="saved-card-actions">
-        {job && (isOpen(job, now)
+        {job && (saved.open
           ? <Link className="saved-button" to={`/jobs/${job.id}/apply`}>Apply now</Link>
           : <span className="saved-closed">Applications closed</span>)}
         <button
@@ -116,7 +115,6 @@ function SavedJobCard({ saved, now, removing, disabled, onRemove }: {
 function SavedJobsData() {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
-  const [now, setNow] = useState(() => Date.now())
   const [removingId, setRemovingId] = useState<number | null>(null)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const active = useRef(true)
@@ -130,7 +128,6 @@ function SavedJobsData() {
     const controller = new AbortController()
     loadSavedJobs(controller.signal).then((result) => {
       if (controller.signal.aborted) return
-      setNow(Date.now())
       setState(result)
     }).catch(() => {
       if (!controller.signal.aborted) setState({ status: 'error' })
@@ -227,7 +224,6 @@ function SavedJobsData() {
             <SavedJobCard
               key={saved.jobId}
               saved={saved}
-              now={now}
               removing={removingId === saved.jobId}
               disabled={removingId !== null}
               onRemove={() => remove(saved)}

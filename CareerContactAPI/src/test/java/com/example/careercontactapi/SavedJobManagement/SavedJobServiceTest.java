@@ -5,19 +5,10 @@ import com.example.careercontactapi.JobPostingManagement.datalayer.JobPostingRep
 import com.example.careercontactapi.SavedJobManagement.businesslayer.SavedJobService;
 import com.example.careercontactapi.SavedJobManagement.datalayer.SavedJob;
 import com.example.careercontactapi.SavedJobManagement.datalayer.SavedJobRepository;
-import com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobController;
-import com.example.careercontactapi.UserManagement.businesslayer.UserService;
-import com.example.careercontactapi.UserManagement.datalayer.UserRole;
-import com.example.careercontactapi.UserManagement.presentationlayer.UserRequestModel;
-import com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel;
-import com.example.careercontactapi.UserManagement.presentationlayer.UserUpdateRequestModel;
-import org.springframework.http.HttpStatus;
 import org.junit.jupiter.api.Test;
-import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -34,7 +25,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
-/** Task 9.3: saved jobs are listed, saved and removed for the signed-in user only. */
+/** Task 9.3: the service lists, saves and removes saved jobs for the signed-in user only. */
 class SavedJobServiceTest {
     private final SavedJobRepository savedJobs = mock(SavedJobRepository.class);
     private final JobPostingRepository postings = mock(JobPostingRepository.class);
@@ -48,7 +39,7 @@ class SavedJobServiceTest {
 
     private JobPosting posting(int id) {
         return JobPosting.builder().id(id).userId("recruiter|one").jobName("Developer").company("Fixture employer")
-                .location("Montreal").deadline(LocalDateTime.of(2026, 12, 1, 17, 0)).build();
+                .location("Montreal").deadline(LocalDateTime.now().plusDays(30)).build();
     }
 
     private int statusOf(Runnable call) {
@@ -146,6 +137,28 @@ class SavedJobServiceTest {
     }
 
     @Test
+    void marksWhetherEachSavedPostingStillAcceptsApplications() {
+        JobPosting open = posting(20);
+        JobPosting pastDeadline = posting(21);
+        pastDeadline.setDeadline(LocalDateTime.now().minusDays(1));
+        JobPosting archived = posting(22);
+        archived.setArchived(true);
+        JobPosting noDeadline = posting(23);
+        noDeadline.setDeadline(null);
+        when(savedJobs.findAllByUserIdOrderBySavedAtDescIdDesc("user|one"))
+                .thenReturn(List.of(saved(1, 20), saved(2, 21), saved(3, 22), saved(4, 23), saved(5, 24)));
+        when(postings.findAllById(anyList())).thenReturn(List.of(open, pastDeadline, archived, noDeadline));
+
+        var result = service.getSavedJobs("user|one");
+
+        assertTrue(result.get(0).open());
+        assertFalse(result.get(1).open());
+        assertFalse(result.get(2).open());
+        assertTrue(result.get(3).open());
+        assertFalse(result.get(4).open()); // posting deleted
+    }
+
+    @Test
     void savingAJobThatDoesNotExistIsNotFound() {
         when(postings.findById(99)).thenReturn(Optional.empty());
 
@@ -185,65 +198,5 @@ class SavedJobServiceTest {
         assertEquals(400, statusOf(() -> service.saveJob("user|one", null)));
         assertEquals(400, statusOf(() -> service.removeSavedJob("user|one", null)));
         verifyNoInteractions(savedJobs, postings);
-    }
-
-    /** Records role checks and refuses every account except "user|one", like a recruiter would be. */
-    private static final class FakeUserService implements UserService {
-        final List<String> checked = new ArrayList<>();
-
-        @Override
-        public void requireRole(String userId, UserRole role) {
-            checked.add(userId + ":" + role);
-            if (!"user|one".equals(userId) || role != UserRole.JOB_SEEKER) {
-                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "This feature is for job seekers");
-            }
-        }
-
-        @Override public UserResponseModel addUser(UserRequestModel request) { throw new UnsupportedOperationException(); }
-        @Override public UserResponseModel getUser(String userId) { throw new UnsupportedOperationException(); }
-        @Override public UserResponseModel updateUser(String userId, UserUpdateRequestModel request) { throw new UnsupportedOperationException(); }
-        @Override public UserResponseModel setRole(String userId, UserRole role) { throw new UnsupportedOperationException(); }
-        @Override public boolean userExists(String userId) { throw new UnsupportedOperationException(); }
-    }
-
-    @Test
-    void controllerRefusesAccountsThatAreNotJobSeekers() {
-        var backend = mock(SavedJobService.class);
-        var users = new FakeUserService();
-        var controller = new SavedJobController(backend, users);
-        var recruiter = mock(OidcUser.class);
-        when(recruiter.getSubject()).thenReturn("recruiter|one");
-
-        assertEquals(403, statusOf(() -> controller.getSavedJobs(recruiter)));
-        assertEquals(403, statusOf(() -> controller.saveJob(20, recruiter)));
-        assertEquals(403, statusOf(() -> controller.removeSavedJob(20, recruiter)));
-        assertEquals(3, users.checked.size());
-        verifyNoInteractions(backend);
-    }
-
-    @Test
-    void controllerRequiresASessionAndDerivesIdentityFromThePrincipal() {
-        var backend = mock(SavedJobService.class);
-        var users = new FakeUserService();
-        var controller = new SavedJobController(backend, users);
-
-        assertEquals(401, controller.getSavedJobs(null).getStatusCode().value());
-        assertEquals(401, controller.saveJob(20, null).getStatusCode().value());
-        assertEquals(401, controller.removeSavedJob(20, null).getStatusCode().value());
-        verifyNoInteractions(backend);
-
-        var principal = mock(OidcUser.class);
-        when(principal.getSubject()).thenReturn("user|one");
-        when(backend.getSavedJobs("user|one")).thenReturn(List.of());
-
-        var list = controller.getSavedJobs(principal);
-        assertEquals(200, list.getStatusCode().value());
-        assertEquals("no-store", list.getHeaders().getCacheControl());
-        assertEquals(200, controller.saveJob(20, principal).getStatusCode().value());
-        assertEquals(204, controller.removeSavedJob(20, principal).getStatusCode().value());
-        verify(backend).getSavedJobs("user|one");
-        verify(backend).saveJob("user|one", 20);
-        verify(backend).removeSavedJob("user|one", 20);
-        assertEquals(List.of("user|one:JOB_SEEKER", "user|one:JOB_SEEKER", "user|one:JOB_SEEKER"), users.checked);
     }
 }
