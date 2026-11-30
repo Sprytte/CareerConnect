@@ -198,6 +198,7 @@ public class SecurityConfig {
                     newCookie.setMaxAge(0);
                     newCookie.setPath("/");
                     newCookie.setDomain(getFormattedDomain());
+                    newCookie.setSecure(true);
                     response.addCookie(newCookie);
                 }
             });
