@@ -875,6 +875,74 @@ Possible errors:
 | `503 Service Unavailable` | The API key is missing or was rejected. |
 | `504 Gateway Timeout` | The AI service did not answer in time. |
 
+## AI job matching endpoint
+
+### Get job postings matched to the user's CV
+
+**Request**
+
+```http
+GET /api/v1/job-postings/matches
+GET /api/v1/job-postings/matches?resumeId={resumeId}
+```
+
+Requires an authenticated job seeker session. `resumeId` is optional: without
+it the user's default CV is used, which is their most recently uploaded PDF or
+DOCX resume.
+
+**Purpose**
+
+Task 16.1: finds the open job postings that best fit the user's CV. The server
+loads the resume with the same checks as saved-resume feedback, collects the
+open postings (not archived, deadline in the future, not already applied to;
+newest 40), and sends both to the configured Generative AI service together
+with the titles of jobs the user saved or applied to. If no posting is open,
+nothing is sent and the list is empty. Nothing is stored.
+
+**Prompt handling**
+
+The instructions are in `src/main/resources/prompts/job-matching.txt` and are
+sent as the system instruction. The resume, job titles and postings go in the
+user message, each between markers with a new random suffix per request, and
+are treated as data. The reply must be one JSON object of the form
+`{"matches": [{"jobId", "score", "reasons"}]}`. The server keeps only postings
+that were sent, drops repeats and entries without reasons, limits scores to
+0-100 and returns at most 5 matches, best first. Any other reply is a `502`.
+
+**Returns**
+
+`200 OK` with `Cache-Control: no-store`:
+
+```json
+{
+  "resumeFileName": "resume.pdf",
+  "jobsConsidered": 12,
+  "matches": [
+    {
+      "job": { "id": 10, "jobName": "Frontend Developer", "company": "Maple Labs", "...": "..." },
+      "score": 80,
+      "reasons": ["Your resume shows React projects, and this posting asks for React interfaces."]
+    }
+  ]
+}
+```
+
+`job` has the same fields as a job posting response. `matches` can be empty.
+
+Possible errors:
+
+| Status | Description |
+| --- | --- |
+| `400 Bad Request` | `resumeId` is invalid, or the stored file is empty, oversized, unsupported or invalid. |
+| `401 Unauthorized` | No authenticated browser session was supplied. |
+| `403 Forbidden` | The resume belongs to another user, or the account is not a job seeker. |
+| `404 Not Found` | The resume or its stored file does not exist, or no `resumeId` was given and the user has no PDF or DOCX resume. |
+| `422 Unprocessable Entity` | The stored DOCX file contains no readable text. |
+| `429 Too Many Requests` | The AI service is rate limiting requests. |
+| `502 Bad Gateway` | The AI service failed or returned matches in an unexpected format. |
+| `503 Service Unavailable` | The API key is missing or was rejected. |
+| `504 Gateway Timeout` | The AI service did not answer in time. |
+
 ## Current security behavior
 
 The routes and authentication infrastructure are configured in:
