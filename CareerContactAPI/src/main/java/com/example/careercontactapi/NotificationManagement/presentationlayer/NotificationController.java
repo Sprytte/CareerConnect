@@ -20,7 +20,7 @@ public class NotificationController {
     private final NotificationService notificationService;
 
     @GetMapping("")
-    public ResponseEntity<List<NotificationResponseModel>> getJobPostings(@AuthenticationPrincipal OidcUser principal) {
+    public ResponseEntity<List<NotificationResponseModel>> getNotifications(@AuthenticationPrincipal OidcUser principal) {
         if (principal == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
@@ -28,13 +28,13 @@ public class NotificationController {
         return ResponseEntity.ok(notificationService.getNotifications(principal.getSubject()));
     }
 
-    @PutMapping("/{notifId}")
-    public ResponseEntity<NotificationResponseModel> updateJobPosting(@PathVariable Integer notifId,
-                                                                      @AuthenticationPrincipal OidcUser principal) {
+    @PutMapping("")
+    public ResponseEntity<NotificationResponseModel> readNotifications(@AuthenticationPrincipal OidcUser principal) {
         if (principal == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        return ResponseEntity.ok(notificationService.readNotification(notifId, principal.getSubject()));
+        notificationService.readNotification(principal.getSubject());
+        return ResponseEntity.status(201).build();
     }
 }

@@ -7,6 +7,7 @@ import Delete from "../assets/trash-icon.svg";
 import Edit from "../assets/edit-icon.svg";
 import Ok from "../assets/ok-icon.svg";
 import Cancel from "../assets/cancel-icon.svg";
+import SiteHeader from "../components/SiteHeader";
 // import ResumeItem from "../components/ResumeItem";
 
 type ResumeResponse = {
@@ -287,165 +288,180 @@ const Resume = () => {
 
   if (session.status === "loading") {
     return (
-      <section className="resume">
-        <div className="resume-container">
-          <p className="resume-message">Loading account...</p>
-        </div>
-      </section>
+      <div>
+        <SiteHeader/>
+        <section className="resume">
+          <div className="resume-container">
+            <p className="resume-message">Loading account...</p>
+          </div>
+        </section>
+      </div>
     );
   }
 
   if (session.status === "signed-out") {
     return (
-      <section className="resume">
-        <div className="resume-container">
-          <h2 className="resume-title">Resume Management</h2>
-          <p className="resume-message">
-            Please sign in to manage your resumes.
-          </p>
-        </div>
-      </section>
+      <div>
+        <SiteHeader/>
+        <section className="resume">
+          <div className="resume-container">
+            <h2 className="resume-title">Resume Management</h2>
+            <p className="resume-message">
+              Please sign in to manage your resumes.
+            </p>
+          </div>
+        </section>
+      </div>
     );
   }
 
   if (session.status === "unavailable") {
     return (
-      <section className="resume">
-        <div className="resume-container">
-          <h2 className="resume-title">Resume Management</h2>
-          <p className="resume-message">
-            Account information is currently unavailable.
-          </p>
-        </div>
-      </section>
+      <div>
+        <SiteHeader/>
+        <section className="resume">
+          <div className="resume-container">
+            <h2 className="resume-title">Resume Management</h2>
+            <p className="resume-message">
+              Account information is currently unavailable.
+            </p>
+          </div>
+        </section>
+      </div>
     );
   }
 
   if (session.status === "signed-in" && session.user.role !== "JOB_SEEKER") {
     return (
-      <section className="resume">
-        <div className="resume-container">
-          <h2 className="resume-title">Resume Management</h2>
-          <p className="resume-message">
-            Resume management is available to job seeker accounts.
-          </p>
-        </div>
-      </section>
+      <div>
+        <SiteHeader/>
+        <section className="resume">
+          <div className="resume-container">
+            <h2 className="resume-title">Resume Management</h2>
+            <p className="resume-message">
+              Resume management is available to job seeker accounts.
+            </p>
+          </div>
+        </section>
+      </div>
     );
   }
 
   return (
-    <section className="resume">
-      <div className="resume-container">
-        <h2 className="resume-title">Resume Management</h2>
+    <div>
+      <SiteHeader/>
+      <section className="resume">
+        <div className="resume-container">
+          <h2 className="resume-title">Resume Management</h2>
 
-        <p className="resume-subtitle">
-          Upload and manage your resumes for CareerConnect.
-        </p>
+          <p className="resume-subtitle">
+            Upload and manage your resumes for CareerConnect.
+          </p>
 
-        <p className="resume-feedback-link">
-          <Link to="/account/resume/feedback">
-            Get AI feedback on a resume <span aria-hidden="true">↗</span>
-          </Link>
-        </p>
+          <p className="resume-feedback-link">
+            <Link to="/account/resume/feedback">
+              Get AI feedback on a resume <span aria-hidden="true">↗</span>
+            </Link>
+          </p>
 
-        <form onSubmit={handleUpload}>
-          <div
-            className="resume-upload-box"
-            onDragOver={handleDragOver}
-            onDrop={handleDrop}
-          >
-            <label className="resume-upload-label">
-              Drag and drop your resume here or select a file
-            </label>
+          <form onSubmit={handleUpload}>
+            <div
+              className="resume-upload-box"
+              onDragOver={handleDragOver}
+              onDrop={handleDrop}
+            >
+              <label className="resume-upload-label">
+                Drag and drop your resume here or select a file
+              </label>
 
-            <input
-              type="file"
-              accept=".pdf,.docx"
-              onChange={handleFileChange}
-            />
-          </div>
-
-          {resume && (
-            <div className="resume-selected-file">
-              Selected file: <strong>{resume.name}</strong>
+              <input
+                type="file"
+                accept=".pdf,.docx"
+                onChange={handleFileChange}
+              />
             </div>
-          )}
 
-          <button
-            className="resume-upload-button"
-            type="submit"
-            disabled={isUploading}
-          >
-            {isUploading ? "Uploading..." : "Upload Resume"}
-          </button>
-
-          {message && (
-            <p className="resume-message">{message}</p>
-          )}
-        </form>
-
-        <div className="resume-list">
-          <h3>Your Resumes</h3>
-
-          {isLoadingResumes ? (
-            <p className="resume-message">Loading resumes...</p>
-          ) : resumes.length === 0 ? (
-            <p className="resume-message">
-              You haven't uploaded any resumes yet.
-            </p>
-          ) : (
-            resumes.map((uploadedResume) => (
-              <div className="resume-selected-file" key={uploadedResume.id}>
-                <div>
-                  {isEditing === uploadedResume.id?
-                    <div style={{display: "flex"}}>
-                      <input  id="editResumeInput" 
-                              value={newFilename}
-                              onChange={handleFilenameChange}>
-                      </input>
-                      <strong>.{getCleanedFilename(uploadedResume.fileName)[1]}</strong>
-
-                      <div className="resume-icons" style={{marginLeft: "10px"}}>
-                        <button className="icon-green" onClick={() => updateResume(uploadedResume.fileName)}>
-                          <img src={ Ok } width={14} height={14}/>
-                        </button>
-                        <button className="icon-red" onClick={() => setIsEditing(-1)}>
-                          <img src={ Cancel } width={14}/>
-                        </button>
-                      </div>
-                    </div>
-                    : <strong onClick={() => downloadResume(uploadedResume.id, uploadedResume.fileName)}>
-                        {uploadedResume.fileName}
-                      </strong>
-                  }
-                  
-                  <div>
-                    {(uploadedResume.sizeBytes / 1024).toFixed(1)} KB
-                  </div>
-
-                  <div>
-                    Uploaded:{" "}
-                    {new Date(
-                      uploadedResume.uploadedAt
-                    ).toLocaleDateString()}
-                  </div>
-                </div>
-                <div className="resume-icons">
-                  {isEditing !== uploadedResume.id && 
-                  <button className="icon-blue" onClick={() => enableEditing(uploadedResume.id, uploadedResume.fileName)}>
-                    <img src={ Edit } width={18} height={17}/>
-                  </button>}
-                  <button className="icon-red" onClick={() => deleteResume(uploadedResume.id, uploadedResume.fileName)}>
-                    <img src={ Delete } width={18}/>
-                  </button>
-                </div>
+            {resume && (
+              <div className="resume-selected-file">
+                Selected file: <strong>{resume.name}</strong>
               </div>
-            ))
-          )}
+            )}
+
+            <button
+              className="resume-upload-button"
+              type="submit"
+              disabled={isUploading}
+            >
+              {isUploading ? "Uploading..." : "Upload Resume"}
+            </button>
+
+            {message && (
+              <p className="resume-message">{message}</p>
+            )}
+          </form>
+
+          <div className="resume-list">
+            <h3>Your Resumes</h3>
+
+            {isLoadingResumes ? (
+              <p className="resume-message">Loading resumes...</p>
+            ) : resumes.length === 0 ? (
+              <p className="resume-message">
+                You haven't uploaded any resumes yet.
+              </p>
+            ) : (
+              resumes.map((uploadedResume) => (
+                <div className="resume-selected-file" key={uploadedResume.id}>
+                  <div>
+                    {isEditing === uploadedResume.id?
+                      <div style={{display: "flex"}}>
+                        <input  id="editResumeInput" 
+                                value={newFilename}
+                                onChange={handleFilenameChange}>
+                        </input>
+                        <strong>.{getCleanedFilename(uploadedResume.fileName)[1]}</strong>
+
+                        <div className="resume-icons" style={{marginLeft: "10px"}}>
+                          <button className="icon-green" onClick={() => updateResume(uploadedResume.fileName)}>
+                            <img src={ Ok } width={14} height={14}/>
+                          </button>
+                          <button className="icon-red" onClick={() => setIsEditing(-1)}>
+                            <img src={ Cancel } width={14}/>
+                          </button>
+                        </div>
+                      </div>
+                      : <strong onClick={() => downloadResume(uploadedResume.id, uploadedResume.fileName)}>
+                          {uploadedResume.fileName}
+                        </strong>
+                    }
+                    
+                    <div>
+                      {(uploadedResume.sizeBytes / 1024).toFixed(1)} KB
+                    </div>
+
+                    <div>
+                      Uploaded:{" "}
+                      {new Date(
+                        uploadedResume.uploadedAt
+                      ).toLocaleDateString()}
+                    </div>
+                  </div>
+                  <div className="resume-icons">
+                    {isEditing !== uploadedResume.id && 
+                    <button className="icon-blue" onClick={() => enableEditing(uploadedResume.id, uploadedResume.fileName)}>
+                      <img src={ Edit } width={18} height={17}/>
+                    </button>}
+                    <button className="icon-red" onClick={() => deleteResume(uploadedResume.id, uploadedResume.fileName)}>
+                      <img src={ Delete } width={18}/>
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };
 

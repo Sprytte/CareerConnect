@@ -6,6 +6,7 @@ import java.util.Optional;
 
 public enum JobApplicationStatus {
     APPLIED("Applied"),
+    UNDER_REVIEW("Under review"),
     INTERVIEW("Interview"),
     OFFERED("Offered"),
     REJECT("Reject");
