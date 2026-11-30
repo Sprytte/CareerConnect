@@ -241,13 +241,6 @@ export default function SavedJobs() {
     <div className="site-shell saved-shell">
       <SiteHeader />
       <main className="saved-page" id="main-content">
-        <nav className="saved-nav" aria-label="Account navigation">
-          <span aria-current="page">Saved jobs</span>
-          {!(session.status === 'signed-in' && session.user.role === 'RECRUITER') && (
-            <Link to="/account/applications">Applications</Link>
-          )}
-          <Link to="/jobs">Find jobs</Link>
-        </nav>
         <div className="saved-title">
           <p className="section-kicker">KEEP AN EYE ON THEM</p>
           <h1>Saved jobs<span aria-hidden="true">.</span></h1>

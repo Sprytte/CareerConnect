@@ -30,29 +30,13 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     @Override
-    public NotificationResponseModel readNotification(Integer notificationId, String userId) {
-        Notification notification = findOwnedNotifications(notificationId, userId);
-        notification.setRead(true);
-
-        return toResponseModel(notificationRepository.save(notification));
+    public void readNotification(String userId) {
+        notificationRepository.findAllByUserIdOrderByDateSentDesc(userId).forEach(notif -> {
+            notif.setRead(true);
+            notificationRepository.save(notif);
+        });
     }
 
-    private Notification findOwnedNotifications(Integer notifId, String userId) {
-        Notification notification = notificationRepository.findById(notifId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Notification not found"
-                ));
-
-        if (!notification.getUserId().equals(userId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "You can only read your own notification."
-            );
-        }
-
-        return notification;
-    }
     private NotificationResponseModel toResponseModel(Notification notification) {
         return new NotificationResponseModel(
                 notification.getId(),

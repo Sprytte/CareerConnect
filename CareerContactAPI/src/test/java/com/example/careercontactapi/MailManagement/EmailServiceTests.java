@@ -3,6 +3,8 @@ package com.example.careercontactapi.MailManagement;
 import com.example.careercontactapi.JobApplicationManagement.datalayer.JobApplication;
 import com.example.careercontactapi.JobPostingManagement.datalayer.JobPosting;
 import com.example.careercontactapi.JobPostingManagement.datalayer.JobPostingRepository;
+import com.example.careercontactapi.NotificationManagement.businesslayer.NotificationService;
+import com.example.careercontactapi.NotificationManagement.datalayer.NotificationRepository;
 import com.example.careercontactapi.UserManagement.datalayer.User;
 import com.example.careercontactapi.UserManagement.datalayer.UserRepository;
 import jakarta.mail.internet.MimeMessage;
@@ -22,6 +24,7 @@ public class EmailServiceTests {
     private JavaMailSender mailSender;
     private UserRepository userRepository;
     private JobPostingRepository jobPostingRepository;
+    private NotificationRepository notificationRepository;
     private EmailServiceImpl emailService;
     @MockBean
     private MimeMessage mimeMessage;
@@ -49,12 +52,14 @@ public class EmailServiceTests {
         this.mailSender = mock(JavaMailSender.class);
         this.userRepository = mock(UserRepository.class);
         this.jobPostingRepository = mock(JobPostingRepository.class);
+        this.notificationRepository = mock(NotificationRepository.class);
         when(mailSender.createMimeMessage()).thenReturn(mimeMessage);
         this.emailService = new EmailServiceImpl("user",
                                         "pass",
                                                 this.mailSender,
                                                 this.userRepository,
-                                                this.jobPostingRepository);
+                                                this.jobPostingRepository,
+                                                this.notificationRepository);
         this.emailService.setSender("google@google.com");
         this.jobApplication = this.application();
     }
@@ -74,6 +79,7 @@ public class EmailServiceTests {
 //        verify(mimeMessage).setSubject("Your application has been updated!");
 //        verify(mimeMessage, atLeastOnce()).setContent(any());
         verify(mailSender).send(mimeMessage);
+        verify(notificationRepository, times(1)).save(any());
     }
 
     @Test
@@ -89,6 +95,7 @@ public class EmailServiceTests {
 
         verify(mailSender).createMimeMessage();
         verify(mailSender, times(2)).send(mimeMessage);
+        verify(notificationRepository, times(2)).save(any());
     }
 
     @Test
@@ -102,6 +109,7 @@ public class EmailServiceTests {
 
         verify(mailSender).createMimeMessage();
         verify(mailSender).send(mimeMessage);
+        verify(notificationRepository, times(1)).save(any());
     }
 
     private JobApplication application() {

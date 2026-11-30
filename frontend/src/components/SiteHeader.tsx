@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import { loginUrl, logoutUrl, useSession } from '../auth/session'
 import { roleLabels } from '../auth/roles'
+import NotificationDropdown from './NotificationsDropdown'
 
 export default function SiteHeader() {
   const session = useSession()
@@ -21,8 +22,8 @@ export default function SiteHeader() {
         </Link>
 
         <nav className="site-nav" aria-label="Main navigation">
-          <a href="/#features">Features</a>
-          <a href="/#how-it-works">How it works</a>
+          {/* <a href="/#features">Features</a>
+          <a href="/#how-it-works">How it works</a> */}
           <NavLink to="/jobs">Find jobs</NavLink>
 
           {signedIn && session.user.role === 'RECRUITER' && (
@@ -43,6 +44,8 @@ export default function SiteHeader() {
         <div className="header-account" aria-live="polite">
           {signedIn ? (
             <>
+              <NotificationDropdown/>
+
               <span className="header-account-name" title={session.user.name}>
                 Hi, {session.user.name}
               </span>

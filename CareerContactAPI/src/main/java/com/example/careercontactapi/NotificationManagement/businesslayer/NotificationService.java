@@ -7,5 +7,5 @@ import java.util.List;
 
 public interface NotificationService {
     List<NotificationResponseModel> getNotifications(String userId);
-    NotificationResponseModel readNotification(Integer notificationId, String userId);
+    void readNotification(String userId);
 }
