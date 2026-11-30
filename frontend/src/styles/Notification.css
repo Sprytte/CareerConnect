@@ -1,27 +1,3 @@
-select { 
-    /* width:100%;  */
-    padding:12px 14px; 
-    border:1px solid #f8fafc; 
-    border-radius:9px; 
-    font:inherit; 
-    background:#f8fafc; 
-    color:#16213b; 
-}
-
-.apply-resume-detail {
-  padding: 20px 24px;
-  border: 1px solid #dce5ec;
-  border-radius: 12px;
-  background: #f8fafc;
-}
-
-.apply-resume-detail small {
-  display: block;
-  margin-top: 10px;
-  color: #627086;
-  font-size: 12px;
-}
-
 .notif-list {
     position: absolute;
     z-index: 1;
