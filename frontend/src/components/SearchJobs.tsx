@@ -7,11 +7,15 @@ import { loginUrl, useSession } from '../auth/session'
 import { jobRequest, type Job } from '../jobs/jobApi'
 import { useSavedJobs } from '../savedJobs/useSavedJobs'
 import SaveJobButton from './SaveJobButton'
+import AiJobFinder from './AiJobFinder'
 
 export default function SearchJobs() {
   const session = useSession()
   // Only job seekers keep saved jobs; recruiters and visitors see no save button.
-  const savedJobs = useSavedJobs(session.status === 'signed-in' && session.user.role === 'JOB_SEEKER')
+  const isJobSeeker = session.status === 'signed-in' && session.user.role === 'JOB_SEEKER'
+  const savedJobs = useSavedJobs(isJobSeeker)
+  // Task 16.2: job seekers can let the AI pick jobs from their CV.
+  const [aiOpen, setAiOpen] = useState(false)
 
   const [jobs, setJobs] = useState<Job[]>([])
   const [loading, setLoading] = useState(true)
@@ -112,7 +116,7 @@ export default function SearchJobs() {
           )}
         </section>
 
-        <section className="job-search-filters">
+        <section className="job-search-filters" hidden={aiOpen}>
           <div className="job-search-field">
             <label htmlFor="job-keyword">Keyword</label>
             <input
@@ -193,15 +197,39 @@ export default function SearchJobs() {
           </div>
         )}
 
-        {loading && <p>Loading job postings...</p>}
+        {isJobSeeker && !aiOpen && (
+          <div className="ai-search-bar">
+            <p>
+              <strong>Not sure where to start?</strong> Let AI compare your CV with the open jobs.
+            </p>
+            <button className="saved-button" type="button" onClick={() => setAiOpen(true)}>
+              <span aria-hidden="true">✦</span>Find jobs with AI
+            </button>
+          </div>
+        )}
 
-        {error && (
+        {session.status === 'signed-out' && (
+          <div className="ai-search-bar">
+            <p>
+              Job seekers can let AI find the jobs that fit their CV.{' '}
+              <a href={loginUrl}>Sign in</a> to try it.
+            </p>
+          </div>
+        )}
+
+        {isJobSeeker && aiOpen && (
+          <AiJobFinder key={session.user.userId} savedJobs={savedJobs} onClose={() => setAiOpen(false)} />
+        )}
+
+        {!aiOpen && loading && <p>Loading job postings...</p>}
+
+        {!aiOpen && error && (
           <p role="alert" className="search-jobs-message">
             {error}
           </p>
         )}
 
-        {!loading && !error && (
+        {!aiOpen && !loading && !error && (
           <>
             <div className="search-results-heading">
               <h2>Available Jobs</h2>
