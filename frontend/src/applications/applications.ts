@@ -6,6 +6,7 @@ export type ApplicationStatus = (typeof applicationStatuses)[number]
 // map authenticated application records into this shape.
 export type JobApplication = {
   id: string
+  jobPostingId?: number | null
   jobTitle: string
   company: string
   status: string | null
@@ -53,6 +54,7 @@ export function isApplicationsResult(value: unknown): value is ApplicationsResul
       && (application.resumeId == null || typeof application.resumeId === 'number')
       && (application.deadline == null || typeof application.deadline === 'string')
       && (application.modifiable == null || typeof application.modifiable === 'boolean')
+      && (application.jobPostingId == null || typeof application.jobPostingId === 'number')
   })
 }
 

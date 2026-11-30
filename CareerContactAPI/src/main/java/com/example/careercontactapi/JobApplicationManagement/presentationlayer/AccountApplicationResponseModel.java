@@ -12,5 +12,6 @@ import java.time.LocalDateTime;
  */
 public record AccountApplicationResponseModel(
         Integer id, String jobTitle, String company, String status, LocalDate appliedOn,
-        Integer resumeId, LocalDateTime deadline, boolean modifiable
+        Integer resumeId, LocalDateTime deadline, boolean modifiable,
+        Integer jobPostingId
 ) {}

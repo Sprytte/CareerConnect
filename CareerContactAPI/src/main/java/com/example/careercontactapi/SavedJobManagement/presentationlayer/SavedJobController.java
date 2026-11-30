@@ -15,7 +15,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 /**
@@ -47,7 +48,22 @@ public class SavedJobController {
                 .cacheControl(CacheControl.noStore())
                 .body(savedJobService.getSavedJobs(principal.getSubject()));
     }
+@PostMapping
+public ResponseEntity<SavedJobResponseModel> saveJob(
+        @RequestBody SavedJobRequestModel request,
+        @AuthenticationPrincipal OidcUser principal) {
 
+    if (principal == null) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+    }
+
+    if (request == null || request.jobId() == null || request.jobId() <= 0) {
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST, "A valid job ID is required");
+    }
+
+    return saveJob(request.jobId(), principal);
+}
     @PostMapping("/{jobId}")
     public ResponseEntity<SavedJobResponseModel> saveJob(
             @PathVariable Integer jobId,

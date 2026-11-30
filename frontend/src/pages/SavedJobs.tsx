@@ -10,6 +10,7 @@ import {
 import type { SavedJob, SavedJobsResult } from '../savedJobs/savedJobsApi'
 import '../styles/App.css'
 import '../styles/SavedJobs.css'
+import { loadApplications } from '../applications/loadApplications'
 
 // Task 9.3: a page where a job seeker views and removes their saved jobs.
 
@@ -38,8 +39,9 @@ function Notice({ title, children, action, error = false }: {
   )
 }
 
-function SavedJobCard({ saved, removing, disabled, onRemove }: {
+function SavedJobCard({ saved, applied, removing, disabled, onRemove }: {
   saved: SavedJob
+  applied: boolean
   removing: boolean
   disabled: boolean
   onRemove: () => void
@@ -95,9 +97,13 @@ function SavedJobCard({ saved, removing, disabled, onRemove }: {
       </div>
 
       <div className="saved-card-actions">
-        {job && (saved.open
-          ? <Link className="saved-button" to={`/jobs/${job.id}/apply`}>Apply now</Link>
-          : <span className="saved-closed">Applications closed</span>)}
+        {job && (applied
+  ? <button className="saved-button saved-button--applied" type="button" disabled>
+      ✓ Applied
+    </button>
+  : saved.open
+    ? <Link className="saved-button" to={`/jobs/${job.id}/apply`}>Apply now</Link>
+    : <span className="saved-closed">Applications closed</span>)}
         <button
           className="saved-button saved-button--plain"
           type="button"
@@ -118,7 +124,38 @@ function SavedJobsData() {
   const [removingId, setRemovingId] = useState<number | null>(null)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const active = useRef(true)
+const [appliedJobIds, setAppliedJobIds] = useState<Set<number>>(new Set())
 
+useEffect(() => {
+  const controller = new AbortController()
+
+  loadApplications(controller.signal)
+    .then((result) => {
+      if (controller.signal.aborted) return
+
+      if (result.status === 'ready') {
+        const ids = new Set<number>()
+
+        for (const application of result.applications) {
+          if (
+            typeof application.jobPostingId === 'number' &&
+            application.status?.toLowerCase() !== 'withdrawn'
+          ) {
+            ids.add(application.jobPostingId)
+          }
+        }
+
+        setAppliedJobIds(ids)
+      }
+    })
+    .catch((error) => {
+      if (!controller.signal.aborted) {
+        console.error('Could not load applications', error)
+      }
+    })
+
+  return () => controller.abort()
+}, [attempt])
   useEffect(() => {
     active.current = true
     return () => { active.current = false }
@@ -224,6 +261,7 @@ function SavedJobsData() {
             <SavedJobCard
               key={saved.jobId}
               saved={saved}
+              applied={appliedJobIds.has(saved.jobId)}
               removing={removingId === saved.jobId}
               disabled={removingId !== null}
               onRemove={() => remove(saved)}

@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.web.server.ResponseStatusException;
-
+import com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobRequestModel;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -88,4 +88,73 @@ class SavedJobControllerTest {
         verify(backend).removeSavedJob("user|one", 20);
         assertEquals(List.of("user|one:JOB_SEEKER", "user|one:JOB_SEEKER", "user|one:JOB_SEEKER"), users.checked);
     }
+    @Test
+void savesJobFromRequestBody() {
+    var backend = mock(SavedJobService.class);
+    var users = new FakeUserService();
+    var controller = new SavedJobController(backend, users);
+    var principal = mock(OidcUser.class);
+
+    when(principal.getSubject()).thenReturn("user|one");
+
+    var request = new SavedJobRequestModel(20);
+
+    assertEquals(200,
+            controller.saveJob(request, principal)
+                    .getStatusCode().value());
+
+    verify(backend).saveJob("user|one", 20);
+}
+
+@Test
+void rejectsInvalidJobIds() {
+    var backend = mock(SavedJobService.class);
+    var controller = new SavedJobController(
+            backend, new FakeUserService());
+    var principal = mock(OidcUser.class);
+
+    assertEquals(400, statusOf(() ->
+            controller.saveJob(
+                    new SavedJobRequestModel(null), principal)));
+
+    assertEquals(400, statusOf(() ->
+            controller.saveJob(
+                    new SavedJobRequestModel(-1), principal)));
+
+    assertEquals(400, statusOf(() ->
+            controller.saveJob(
+                    new SavedJobRequestModel(0), principal)));
+
+    verifyNoInteractions(backend);
+}
+
+@Test
+void rejectsUnauthenticatedSaveRequest() {
+    var backend = mock(SavedJobService.class);
+    var controller = new SavedJobController(
+            backend, new FakeUserService());
+
+    assertEquals(401,
+            controller.saveJob(
+                    new SavedJobRequestModel(20), null)
+                    .getStatusCode().value());
+
+    verifyNoInteractions(backend);
+}
+
+@Test
+void rejectsRecruiterSaveRequest() {
+    var backend = mock(SavedJobService.class);
+    var controller = new SavedJobController(
+            backend, new FakeUserService());
+    var recruiter = mock(OidcUser.class);
+
+    when(recruiter.getSubject()).thenReturn("recruiter|one");
+
+    assertEquals(403, statusOf(() ->
+            controller.saveJob(
+                    new SavedJobRequestModel(20), recruiter)));
+
+    verifyNoInteractions(backend);
+}
 }
