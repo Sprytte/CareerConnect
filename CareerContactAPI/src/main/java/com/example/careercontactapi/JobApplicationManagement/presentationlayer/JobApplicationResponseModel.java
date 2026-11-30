@@ -9,6 +9,7 @@ public record JobApplicationResponseModel(
         Integer resumeId,
         String status,
         LocalDateTime appliedAt,
-        LocalDateTime interviewTimeSlot
+        LocalDateTime interviewTimeSlot,
+        String notes
 ) {
 }
