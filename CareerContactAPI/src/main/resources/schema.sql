@@ -53,3 +53,13 @@ CREATE TABLE IF NOT EXISTS saved_jobs (
     saved_at TIMESTAMP NOT NULL,
     UNIQUE (user_id, job_posting_id)
 );
+
+CREATE TABLE IF NOT EXISTS notifications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    notification_type VARCHAR(32),
+    job_posting_id INTEGER,
+    job_name VARCHAR(32),
+    date_sent TIMESTAMP NOT NULL,
+    has_been_read BOOLEAN NOT NULL
+);
