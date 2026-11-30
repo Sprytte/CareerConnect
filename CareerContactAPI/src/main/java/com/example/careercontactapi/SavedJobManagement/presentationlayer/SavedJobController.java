@@ -56,7 +56,7 @@ public ResponseEntity<SavedJobResponseModel> saveJob(
     if (principal == null) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
     }
-
+userService.requireRole(principal.getSubject(), UserRole.JOB_SEEKER);
     if (request == null || request.jobId() == null || request.jobId() <= 0) {
         throw new ResponseStatusException(
                 HttpStatus.BAD_REQUEST, "A valid job ID is required");

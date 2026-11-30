@@ -112,7 +112,7 @@ void rejectsInvalidJobIds() {
     var controller = new SavedJobController(
             backend, new FakeUserService());
     var principal = mock(OidcUser.class);
-
+when(principal.getSubject()).thenReturn("user|one");
     assertEquals(400, statusOf(() ->
             controller.saveJob(
                     new SavedJobRequestModel(null), principal)));
