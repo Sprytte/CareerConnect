@@ -10,11 +10,11 @@ SOEN 341 · Concordia University · Fall 2026
 
 | Name | GitHub Username | Initial Responsibilities |
 | --- | --- | --- |
-| Brendan Kelly | BrendanKelly84213 | [Auth0 management, 1.1, 1.2, 1.3, 3.1, 7.1, 11.2, 14.1, Create account with a role] |
-| Elyes Jallouli | ElyesJallouli | [4.1, 4.3, 7.2, 5.2, 5.4, 11.4, 13.1] |
-| Arley Ndaribike | Arley100 | [Frontend project creation, initial UI, 1.4, 2.1, 3.2, 8.2, 11.3, 14.2, 10.2] |
-| Bilal Qadir | bilalqadir2010 | [4.1, 4.2,  8.1, 6.2, 6.1, 5.3, 11.1, 5.5, 13.2] |
-| Emilie Parent | Sprytte | [Project creation, Backend project creation, Issues creation, 1.1, Code reviews, Backlog management, 4.4, 5.1, allow users to view/download their resumes, 12.1, 12.2] |
+| Brendan Kelly | BrendanKelly84213 | [Auth0 management, 1.1, 1.2, 1.3, 3.1, 7.1, 11.2, 14.1, Create account with a role, 10.1] |
+| Elyes Jallouli | ElyesJallouli | [4.1, 4.3, 7.2, 5.2, 5.4, 11.4, 13.1, 15.1, 9.2, 9.1] |
+| Arley Ndaribike | Arley100 | [Frontend project creation, initial UI, 1.4, 2.1, 3.2, 8.2, 11.3, 14.2, 10.2, 16.1, 16.2, 9.3] |
+| Bilal Qadir | bilalqadir2010 | [4.1, 4.2,  8.1, 6.2, 6.1, 5.3, 11.1, 5.5, 13.2, 15.2] |
+| Emilie Parent | Sprytte | [Project creation, Backend project creation, Issues creation, 1.1, Code reviews, Backlog management, 4.4, 5.1, allow users to view/download their resumes, 12.1, 12.2, 12.3, GitHub Workflows] |
 
 Responsibilities will be updated as tasks are assigned during each sprint.
 
@@ -108,6 +108,7 @@ The planned CareerConnect features/user stories are:
 - US-13: Notifications on application status updates
 - US-14: Edit or withdraw application
 - US-15: Add notes when applying or saving to a job application
+- US-16: AI-Assisted Job Search
 
 ### As of Sprint 3, US-12 and US-13 have been modified.
 US-12: Notifications and reminders.
@@ -217,8 +218,14 @@ Meeting minutes will document:
 
 Meeting minutes will be stored in the project repository.
 
+## CI/CD & Github Workflows
+
+On each PR and subsequent commit to main, two workflows are executed:
+- [gradle.yml](https://github.com/Sprytte/CareerConnect/blob/main/.github/workflows/gradle.yml): To ensure that our project is functional, unit tests have been implemented in both the frontend and backend. This Workflow builds npm and runs the test, and then builds the Gradle project and runs the test.
+- [codeql.yml](https://github.com/Sprytte/CareerConnect/blob/main/.github/workflows/codeql.yml): To ensure our code has good quality and security, this check will scan all the code in the repository and check both Java and Typescript to make sure it adheres to their standards. A report is then created and all issues are reported [here](https://github.com/Sprytte/CareerConnect/security/code-scanning)
+
 ## Current Status
 
-The project is currently in Sprint 4.
+The project is officially completed.
 
-The team has implemented the core functionalities, such as account creation and management, resume upload and management, ability to create and view job postings, and ability to apply and view applications. We are working towards refining these features and implementing final features to better the user experience.
+The team has implemented all functionalities initially declared and more. Tests have been created, documentation has been kept up-to-date, and only a few security concerns remain.
