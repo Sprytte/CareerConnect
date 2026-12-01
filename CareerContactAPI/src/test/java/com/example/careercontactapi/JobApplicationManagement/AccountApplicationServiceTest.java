@@ -73,4 +73,35 @@ class AccountApplicationServiceTest {
         assertEquals(200, response.getStatusCode().value()); assertEquals("no-store", response.getHeaders().getCacheControl());
         verify(backend).getApplications("user|one");
     }
+    @Test
+void returnsPersonalNotesWithApplicationDetails() {
+    var record = application(1, "Applied");
+    record.setNotes("Prepare Java interview questions");
+
+    when(applications.findAllByUserIdOrderByAppliedAtDescIdDesc("user|one"))
+            .thenReturn(List.of(record));
+
+    when(postings.findAllById(anyList()))
+            .thenReturn(List.of());
+
+    var result = service.getApplications("user|one");
+
+    assertEquals(1, result.size());
+    assertEquals("Prepare Java interview questions",
+            result.get(0).notes());
+}
+
+@Test
+void applicationsWithoutNotesRemainSupported() {
+    when(applications.findAllByUserIdOrderByAppliedAtDescIdDesc("user|one"))
+            .thenReturn(List.of(application(1, "Applied")));
+
+    when(postings.findAllById(anyList()))
+            .thenReturn(List.of());
+
+    var result = service.getApplications("user|one");
+
+    assertEquals(1, result.size());
+    assertNull(result.get(0).notes());
+}
 }

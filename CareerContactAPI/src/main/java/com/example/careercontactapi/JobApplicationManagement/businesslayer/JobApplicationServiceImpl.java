@@ -186,14 +186,15 @@ public class JobApplicationServiceImpl implements JobApplicationService {
     }
 
     private JobApplicationResponseModel toResponseModel(JobApplication application) {
-        return new JobApplicationResponseModel(
-                application.getId(),
-                application.getJobPostingId(),
-                application.getUserId(),
-                application.getResumeId(),
-                application.getStatus(),
-                application.getAppliedAt(),
-                application.getInterviewTimeSlot()
-        );
-    }
+    return new JobApplicationResponseModel(
+            application.getId(),
+            application.getJobPostingId(),
+            application.getUserId(),
+            application.getResumeId(),
+            application.getStatus(),
+            application.getAppliedAt(),
+            application.getInterviewTimeSlot(),
+            null
+    );
+}
 }

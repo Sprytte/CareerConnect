@@ -11,7 +11,9 @@ import java.time.LocalDateTime;
  * authority: PUT and DELETE re-check ownership and the deadline.
  */
 public record AccountApplicationResponseModel(
-        Integer id, String jobTitle, String company, String status, LocalDate appliedOn,
-        Integer resumeId, LocalDateTime deadline, boolean modifiable,
-        Integer jobPostingId
+        Integer id, String jobTitle, String company,
+        String status, LocalDate appliedOn,
+        Integer resumeId, LocalDateTime deadline,
+        boolean modifiable, Integer jobPostingId,
+        String notes
 ) {}

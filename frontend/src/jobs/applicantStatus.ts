@@ -1,4 +1,4 @@
-export type ApplicationStatus = 'Applied' | 'Interview' | 'Offered' | 'Reject'
+export type ApplicationStatus = 'Applied' | 'Under review' | 'Interview' | 'Offered' | 'Reject'
 export type Decision = Exclude<ApplicationStatus, 'Applied'>
 
 export type Application = {

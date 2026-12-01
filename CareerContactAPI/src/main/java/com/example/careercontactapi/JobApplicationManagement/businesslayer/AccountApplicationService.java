@@ -65,7 +65,9 @@ public class AccountApplicationService {
                     application.getResumeId(),
                     job == null ? null : job.getDeadline(),
                     isModifiable(job),
-                    application.getJobPostingId());
+                    application.getJobPostingId(),
+                    application.getNotes()
+            );
         }).toList();
     }
 
@@ -164,7 +166,8 @@ public class AccountApplicationService {
                 application.getResumeId(),
                 posting.getDeadline(),
                 isModifiable(posting),
-                application.getJobPostingId()
+                application.getJobPostingId(),
+                application.getNotes()
         );
     }
 

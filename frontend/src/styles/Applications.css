@@ -232,6 +232,12 @@
   border-color: #d7e5ff;
 }
 
+.application-status--under {
+  color: #2e8ccf;
+  background: #eff4fd;
+  border-color: #d7e5ff;
+}
+
 .application-status--interview {
   color: #875411;
   background: #fff6e6;

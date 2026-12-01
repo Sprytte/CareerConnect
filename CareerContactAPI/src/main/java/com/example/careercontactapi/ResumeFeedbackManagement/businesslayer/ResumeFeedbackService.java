@@ -56,6 +56,14 @@ public class ResumeFeedbackService {
             String authenticatedUserId,
             Integer resumeId
     ) {
+        return generator.generate(loadSavedResume(authenticatedUserId, resumeId));
+    }
+
+    /**
+     * Reads one of the user's saved resumes with the same checks as an upload.
+     * Also used by AI job matching.
+     */
+    public ResumeDocument loadSavedResume(String authenticatedUserId, Integer resumeId) {
         requireAuthenticated(authenticatedUserId);
         if (resumeId == null || resumeId <= 0) {
             throw badRequest("A valid resume ID is required");
@@ -71,7 +79,7 @@ public class ResumeFeedbackService {
         if (resume == null || resume.resource() == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Resume file not found");
         }
-        return generator.generate(toDocument(resume));
+        return toDocument(resume);
     }
 
     private ResumeDocument toDocument(MultipartFile file) {

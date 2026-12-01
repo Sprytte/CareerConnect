@@ -1,0 +1,255 @@
+/* Task 16.2: "Find jobs with AI" on the job search page; builds on the saved jobs styles. */
+.match-form {
+  display: grid;
+  gap: 18px;
+  max-width: 620px;
+  margin-top: 28px;
+}
+
+.match-form fieldset {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.match-form legend {
+  margin-bottom: 10px;
+  color: #172033;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.match-resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 14px 16px;
+  border: 1px solid #dfe6ee;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.match-resume:has(input:checked) {
+  border-color: #137773;
+  box-shadow: 0 0 0 1px #137773;
+}
+
+.match-resume span {
+  color: #172033;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.match-resume small {
+  margin-left: auto;
+  color: #66748a;
+  font-size: 12px;
+}
+
+.match-form .saved-button {
+  justify-self: start;
+}
+
+.match-privacy,
+.match-disclaimer {
+  margin: 0;
+  color: #66748a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.match-disclaimer {
+  margin-top: 18px;
+}
+
+.match-card {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.match-card .saved-card-main {
+  flex: 1;
+}
+
+.match-score {
+  display: grid;
+  flex: 0 0 82px;
+  justify-items: center;
+  gap: 2px;
+  padding: 12px 6px;
+  border-radius: 10px;
+  background: #e8f5f4;
+  color: #0f5f5c;
+  text-align: center;
+}
+
+.match-score strong {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.match-score span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.match-why {
+  margin: 14px 0 6px;
+  color: #172033;
+  font-size: 13px;
+}
+
+.match-reasons {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  color: #3f4b5f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .match-score {
+    flex-basis: auto;
+    grid-auto-flow: column;
+    align-items: baseline;
+    gap: 8px;
+  }
+}
+
+.ai-finder {
+  margin-top: 20px;
+}
+
+.ai-finder-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e1e7ed;
+}
+
+.ai-finder-top .section-kicker {
+  margin: 0 0 6px;
+  color: #137773;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.ai-finder-top h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 26px;
+}
+
+.ai-finder-top p {
+  margin: 6px 0 0;
+  color: #526078;
+  font-size: 14px;
+}
+
+.match-upload {
+  display: grid;
+  gap: 8px;
+  padding: 4px 16px 6px;
+}
+
+.match-upload label {
+  color: #172033;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.match-field-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.match-loading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+  padding: 26px 28px;
+  border: 1px solid #e1e7ed;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.match-loading > div {
+  flex: 1 1 260px;
+}
+
+.match-loading h2 {
+  margin: 0 0 4px;
+  color: #172033;
+  font-size: 18px;
+}
+
+.match-loading p {
+  margin: 0;
+  color: #526078;
+  font-size: 14px;
+}
+
+.match-spinner {
+  width: 34px;
+  height: 34px;
+  border: 4px solid #d6ebe9;
+  border-top-color: #137773;
+  border-radius: 50%;
+  animation: match-spin .9s linear infinite;
+}
+
+@keyframes match-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .match-spinner {
+    animation-duration: 2.5s;
+  }
+}
+
+.ai-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 18px 0 6px;
+  padding: 16px 20px;
+  border: 1px solid #cfe6e3;
+  border-radius: 12px;
+  background: #f1f9f8;
+  color: #3f4b5f;
+  font-size: 14px;
+}
+
+.ai-search-bar p {
+  flex: 1 1 260px;
+  margin: 0;
+}
+
+.ai-search-bar a {
+  color: #137773;
+  font-weight: 700;
+}
+
+/* Search filters do not apply to AI matches, so they are hidden meanwhile. */
+.job-search-filters[hidden] {
+  display: none;
+}
+
+.ai-search-bar .saved-button {
+  gap: 8px;
+}

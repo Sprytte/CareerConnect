@@ -1,4 +1,4 @@
-export const applicationStatuses = ['Applied', 'Interview', 'Offered', 'Rejected'] as const
+export const applicationStatuses = ['Applied', 'Under review', 'Interview', 'Offered', 'Rejected'] as const
 
 export type ApplicationStatus = (typeof applicationStatuses)[number]
 

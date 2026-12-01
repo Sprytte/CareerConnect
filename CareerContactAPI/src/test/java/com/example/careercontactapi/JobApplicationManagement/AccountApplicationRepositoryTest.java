@@ -20,4 +20,41 @@ class AccountApplicationRepositoryTest {
         var newer = repository.saveAndFlush(JobApplication.builder().jobPostingId(3).userId("one").resumeId(1).status("Offered").appliedAt(now).build());
         assertEquals(java.util.List.of(newer.getId(), older.getId()), repository.findAllByUserIdOrderByAppliedAtDescIdDesc("one").stream().map(JobApplication::getId).toList());
     }
+    @Test
+void persistsApplicationNotes() {
+    var application = repository.saveAndFlush(
+            JobApplication.builder()
+                    .jobPostingId(1)
+                    .userId("one")
+                    .resumeId(1)
+                    .status("Applied")
+                    .appliedAt(LocalDateTime.now())
+                    .notes("Prepare for technical interview")
+                    .build()
+    );
+
+    var retrieved = repository.findById(application.getId())
+            .orElseThrow();
+
+    assertEquals("Prepare for technical interview",
+            retrieved.getNotes());
+}
+
+@Test
+void persistsApplicationsWithoutNotes() {
+    var application = repository.saveAndFlush(
+            JobApplication.builder()
+                    .jobPostingId(1)
+                    .userId("one")
+                    .resumeId(1)
+                    .status("Applied")
+                    .appliedAt(LocalDateTime.now())
+                    .build()
+    );
+
+    var retrieved = repository.findById(application.getId())
+            .orElseThrow();
+
+    assertNull(retrieved.getNotes());
+}
 }
