@@ -157,4 +157,49 @@ void rejectsRecruiterSaveRequest() {
 
     verifyNoInteractions(backend);
 }
+
+    @Test
+void retrievesSavedJobForAuthenticatedJobSeeker() {
+    var backend = mock(SavedJobService.class);
+    var users = new FakeUserService();
+    var controller = new SavedJobController(backend, users);
+    var principal = mock(OidcUser.class);
+
+    when(principal.getSubject()).thenReturn("user|one");
+
+    var response = controller.getSavedJob(20, principal);
+
+    assertEquals(200, response.getStatusCode().value());
+    assertEquals("no-store", response.getHeaders().getCacheControl());
+
+    verify(backend).getSavedJob("user|one", 20);
+    assertEquals(List.of("user|one:JOB_SEEKER"), users.checked);
+}
+
+@Test
+void individualRetrievalRejectsUnauthenticatedUsers() {
+    var backend = mock(SavedJobService.class);
+    var controller = new SavedJobController(
+            backend, new FakeUserService());
+
+    assertEquals(401,
+            controller.getSavedJob(20, null).getStatusCode().value());
+
+    verifyNoInteractions(backend);
+}
+
+@Test
+void individualRetrievalRejectsRecruiters() {
+    var backend = mock(SavedJobService.class);
+    var controller = new SavedJobController(
+            backend, new FakeUserService());
+    var recruiter = mock(OidcUser.class);
+
+    when(recruiter.getSubject()).thenReturn("recruiter|one");
+
+    assertEquals(403, statusOf(
+            () -> controller.getSavedJob(20, recruiter)));
+
+    verifyNoInteractions(backend);
+}
 }

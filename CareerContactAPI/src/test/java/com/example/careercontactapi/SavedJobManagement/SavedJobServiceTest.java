@@ -199,4 +199,75 @@ class SavedJobServiceTest {
         assertEquals(400, statusOf(() -> service.removeSavedJob("user|one", null)));
         verifyNoInteractions(savedJobs, postings);
     }
+    @Test
+void retrievesAnIndividualSavedJob() {
+    when(savedJobs.findByUserIdAndJobPostingId("user|one", 20))
+            .thenReturn(Optional.of(saved(1, 20)));
+    when(postings.findById(20))
+            .thenReturn(Optional.of(posting(20)));
+
+    var result = service.getSavedJob("user|one", 20);
+
+    assertEquals(20, result.jobId());
+    assertEquals(SAVED_AT, result.savedAt());
+    assertEquals("Developer", result.job().getJobName());
+    assertTrue(result.open());
+}
+
+@Test
+void anUnsavedJobReturnsNotFound() {
+    when(savedJobs.findByUserIdAndJobPostingId("user|one", 20))
+            .thenReturn(Optional.empty());
+
+    assertEquals(404, statusOf(
+            () -> service.getSavedJob("user|one", 20)));
+
+    verifyNoInteractions(postings);
+}
+
+@Test
+void cannotRetrieveAnotherUsersSavedJob() {
+    when(savedJobs.findByUserIdAndJobPostingId("user|two", 20))
+            .thenReturn(Optional.empty());
+
+    assertEquals(404, statusOf(
+            () -> service.getSavedJob("user|two", 20)));
+
+    verify(savedJobs).findByUserIdAndJobPostingId("user|two", 20);
+    verifyNoInteractions(postings);
+}
+
+@Test
+void retrievesSavedJobEvenWhenPostingWasDeleted() {
+    when(savedJobs.findByUserIdAndJobPostingId("user|one", 20))
+            .thenReturn(Optional.of(saved(1, 20)));
+    when(postings.findById(20))
+            .thenReturn(Optional.empty());
+
+    var result = service.getSavedJob("user|one", 20);
+
+    assertEquals(20, result.jobId());
+    assertNull(result.job());
+    assertFalse(result.open());
+}
+
+@Test
+void rejectsInvalidJobIdsForRetrievalAndRemoval() {
+    for (Integer id : new Integer[]{null, 0, -1}) {
+        assertEquals(400, statusOf(
+                () -> service.getSavedJob("user|one", id)));
+        assertEquals(400, statusOf(
+                () -> service.removeSavedJob("user|one", id)));
+    }
+
+    verifyNoInteractions(savedJobs, postings);
+}
+
+@Test
+void individualRetrievalRequiresAuthentication() {
+    assertEquals(401, statusOf(
+            () -> service.getSavedJob(null, 20)));
+
+    verifyNoInteractions(savedJobs, postings);
+}
 }

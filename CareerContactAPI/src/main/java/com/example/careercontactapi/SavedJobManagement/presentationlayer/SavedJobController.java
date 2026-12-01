@@ -64,6 +64,22 @@ userService.requireRole(principal.getSubject(), UserRole.JOB_SEEKER);
 
     return saveJob(request.jobId(), principal);
 }
+    @GetMapping("/{jobId}")
+        public ResponseEntity<SavedJobResponseModel> getSavedJob(
+            @PathVariable Integer jobId,
+            @AuthenticationPrincipal OidcUser principal) {
+
+            if (principal == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            }
+
+             userService.requireRole(principal.getSubject(), UserRole.JOB_SEEKER);
+
+                return ResponseEntity.ok()
+            .cacheControl(CacheControl.noStore())
+            .body(savedJobService.getSavedJob(principal.getSubject(), jobId));
+        }
+
     @PostMapping("/{jobId}")
     public ResponseEntity<SavedJobResponseModel> saveJob(
             @PathVariable Integer jobId,
