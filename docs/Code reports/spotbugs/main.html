@@ -1,0 +1,1298 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta charset="UTF-8"/>
+      <title>SpotBugs Report</title>
+      <style type="text/css">
+		.tablerow0 {
+			background: #EEEEEE;
+		}
+
+		.tablerow1 {
+			background: white;
+		}
+
+		.detailrow0 {
+			background: #EEEEEE;
+		}
+
+		.detailrow1 {
+			background: white;
+		}
+
+		.tableheader {
+			background: #b9b9fe;
+			font-size: larger;
+		}
+
+		.tablerow0:hover, .tablerow1:hover {
+			background: #aaffaa;
+		}
+
+		.priority-1 {
+				color: red;
+				font-weight: bold;
+		}
+		.priority-2 {
+				color: orange;
+				font-weight: bold;
+		}
+		.priority-3 {
+				color: green;
+				font-weight: bold;
+		}
+		.priority-4 {
+				color: blue;
+				font-weight: bold;
+		}
+		</style>
+      <script type="text/javascript">
+			function toggleRow(elid) {
+				if (document.getElementById) {
+					element = document.getElementById(elid);
+					if (element) {
+						if (element.style.display == 'none') {
+							element.style.display = 'block';
+							//window.status = 'Toggle on!';
+						} else {
+							element.style.display = 'none';
+							//window.status = 'Toggle off!';
+						}
+					}
+				}
+			}
+		</script>
+   </head>
+   <body>
+      <h1>
+         <a href="https://spotbugs.github.io/">SpotBugs</a> Report</h1>
+      <h2>Project Information</h2>
+      <p>Project: 
+		CareerContactAPI (spotbugsMain)</p>
+      <p>SpotBugs version: 4.8.3</p>
+      <p>Code analyzed:</p>
+      <ul>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\CareerContactApiApplication.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\businesslayer\AccountApplicationService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\businesslayer\JobApplicationService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\businesslayer\JobApplicationServiceImpl.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\datalayer\JobApplication$JobApplicationBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\datalayer\JobApplication.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\datalayer\JobApplicationRepository.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\datalayer\JobApplicationStatus.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\presentationlayer\AccountApplicationController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\presentationlayer\AccountApplicationRequestModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\presentationlayer\AccountApplicationResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\presentationlayer\JobApplicationController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\presentationlayer\JobApplicationRequestModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\presentationlayer\JobApplicationResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\presentationlayer\RecruiterApplicationResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobApplicationManagement\presentationlayer\UpdateJobApplicationRequestModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobMatchingManagement\businesslayer\GeminiJobMatchGenerator.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobMatchingManagement\businesslayer\JobMatchCandidate.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobMatchingManagement\businesslayer\JobMatchGenerator.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobMatchingManagement\businesslayer\JobMatchRequest.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobMatchingManagement\businesslayer\JobMatchService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobMatchingManagement\businesslayer\RankedJob.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobMatchingManagement\presentationlayer\JobMatchController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobMatchingManagement\presentationlayer\JobMatchItemModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobMatchingManagement\presentationlayer\JobMatchResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobPostingManagement\businesslayer\JobPostingService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobPostingManagement\businesslayer\JobPostingServiceImpl.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobPostingManagement\datalayer\JobPosting$JobPostingBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobPostingManagement\datalayer\JobPosting.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobPostingManagement\datalayer\JobPostingRepository.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobPostingManagement\presentationlayer\AccountJobPostingController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobPostingManagement\presentationlayer\JobPostingController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobPostingManagement\presentationlayer\JobPostingRequestModel$JobPostingRequestModelBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobPostingManagement\presentationlayer\JobPostingRequestModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobPostingManagement\presentationlayer\JobPostingResponseModel$JobPostingResponseModelBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\JobPostingManagement\presentationlayer\JobPostingResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\MailManagement\EmailService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\MailManagement\EmailServiceImpl$1.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\MailManagement\EmailServiceImpl.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\NotificationManagement\businesslayer\NotificationService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\NotificationManagement\businesslayer\NotificationServiceImpl.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\NotificationManagement\datalayer\Notification$NotificationBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\NotificationManagement\datalayer\Notification.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\NotificationManagement\datalayer\NotificationRepository.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\NotificationManagement\datalayer\NotificationType.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\NotificationManagement\presentationlayer\NotificationController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\NotificationManagement\presentationlayer\NotificationResponseModel$NotificationResponseModelBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\NotificationManagement\presentationlayer\NotificationResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeFeedbackManagement\businesslayer\DocxTextExtractor.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeFeedbackManagement\businesslayer\GeminiResumeFeedbackGenerator.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeFeedbackManagement\businesslayer\ResumeDocument.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeFeedbackManagement\businesslayer\ResumeFeedbackGenerator.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeFeedbackManagement\businesslayer\ResumeFeedbackService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeFeedbackManagement\presentationlayer\ResumeFeedbackController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeFeedbackManagement\presentationlayer\ResumeFeedbackResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeFeedbackManagement\presentationlayer\SavedResumeFeedbackController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeManagement\businesslayer\ResumeService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeManagement\businesslayer\ResumeServiceImpl.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeManagement\datalayer\Resume$ResumeBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeManagement\datalayer\Resume.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeManagement\datalayer\ResumeFile.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeManagement\datalayer\ResumeRepository.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeManagement\presentationlayer\ResumeController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\ResumeManagement\presentationlayer\ResumeResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\SavedJobManagement\businesslayer\SavedJobService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\SavedJobManagement\datalayer\SavedJob$SavedJobBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\SavedJobManagement\datalayer\SavedJob.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\SavedJobManagement\datalayer\SavedJobRepository.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\SavedJobManagement\presentationlayer\SavedJobController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\SavedJobManagement\presentationlayer\SavedJobRequestModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\SavedJobManagement\presentationlayer\SavedJobResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\Scheduler\DeadlineScheduler.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\AudienceValidation.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\CSRFToken.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\ErrorMessage.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\filters\CSRFCustomFilter.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\filters\ResponseHeaderFilter.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\filters\SpaCSRFToken.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\SecurityConfig.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\SecurityController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\service\Auth0LoginService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\service\Auth0ManagementService$1.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\service\Auth0ManagementService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\service\Auth0PasswordService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\usermodels\EmployeeRequestModel$EmployeeRequestModelBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\usermodels\EmployeeRequestModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\usermodels\EmployeeResponseModel$EmployeeResponseModelBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\usermodels\EmployeeResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\usermodels\UserInfoResponseModel$UserInfoResponseModelBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\usermodels\UserInfoResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\security\usermodels\UserResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\businesslayer\UserService.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\businesslayer\UserServiceImpl.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\datalayer\User$UserBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\datalayer\User.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\datalayer\UserConstraintViolations.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\datalayer\UserRepository.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\datalayer\UserRole.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\datalayer\UserRoleSchemaMigration.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\datamapperlayer\UserRequestMapper.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\datamapperlayer\UserRequestMapperImpl.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\datamapperlayer\UserResponseMapper.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\datamapperlayer\UserResponseMapperImpl.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\presentationlayer\PasswordUpdateRequestModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\presentationlayer\RoleUpdateRequestModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\presentationlayer\UserController.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\presentationlayer\UserRequestModel$UserRequestModelBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\presentationlayer\UserRequestModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\presentationlayer\UserResponseModel$UserResponseModelBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\presentationlayer\UserResponseModel.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\presentationlayer\UserUpdateRequestModel$UserUpdateRequestModelBuilder.class</li>
+         <li>C:\Users\lolab\Desktop\Champ\Conco\Fall 2026\SOEN 341\CareerConnect\CareerContactAPI\build\classes\java\main\com\example\careercontactapi\UserManagement\presentationlayer\UserUpdateRequestModel.class</li>
+      </ul>
+      <p>
+         <br/>
+         <br/>
+      </p>
+      <h2>Metrics</h2>
+      <p>3653 lines of code analyzed,
+	in 112 classes, 
+	in 30 packages.</p>
+      <table width="500" cellpadding="5" cellspacing="2">
+         <tr class="tableheader">
+            <th align="left">Metric</th>
+            <th align="right">Total</th>
+            <th align="right">Density*</th>
+         </tr>
+         <tr class="tablerow0">
+            <td>High Priority Warnings</td>
+            <td align="right">3</td>
+            <td align="right">0.82</td>
+         </tr>
+         <tr class="tablerow1">
+            <td>Medium Priority Warnings</td>
+            <td align="right">58</td>
+            <td align="right">15.88</td>
+         </tr>
+         <tr class="$totalClass">
+            <td>
+               <b>Total Warnings</b>
+            </td>
+            <td align="right">
+               <b>61</b>
+            </td>
+            <td align="right">
+               <b>16.70</b>
+            </td>
+         </tr>
+      </table>
+      <p>
+         <i>(* Defects per Thousand lines of non-commenting source statements)</i>
+      </p>
+      <p>
+         <br/>
+         <br/>
+      </p>
+      <h2>Contents</h2>
+      <ul>
+         <li>
+            <a href="#Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+         </li>
+         <li>
+            <a href="#Warnings_CORRECTNESS">Correctness Warnings</a>
+         </li>
+         <li>
+            <a href="#Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+         </li>
+         <li>
+            <a href="#Warnings_PERFORMANCE">Performance Warnings</a>
+         </li>
+         <li>
+            <a href="#Warnings_STYLE">Dodgy code Warnings</a>
+         </li>
+         <li>
+            <a href="#Details">Details</a>
+         </li>
+      </ul>
+      <h1>Summary</h1>
+      <table width="500" cellpadding="5" cellspacing="2">
+         <tr class="tableheader">
+            <th align="left">Warning Type</th>
+            <th align="right">Number</th>
+         </tr>
+         <tr class="tablerow0">
+            <td>
+               <a href="#Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+            </td>
+            <td align="right">2</td>
+         </tr>
+         <tr class="tablerow1">
+            <td>
+               <a href="#Warnings_CORRECTNESS">Correctness Warnings</a>
+            </td>
+            <td align="right">3</td>
+         </tr>
+         <tr class="tablerow0">
+            <td>
+               <a href="#Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+            </td>
+            <td align="right">52</td>
+         </tr>
+         <tr class="tablerow1">
+            <td>
+               <a href="#Warnings_PERFORMANCE">Performance Warnings</a>
+            </td>
+            <td align="right">2</td>
+         </tr>
+         <tr class="tablerow0">
+            <td>
+               <a href="#Warnings_STYLE">Dodgy code Warnings</a>
+            </td>
+            <td align="right">2</td>
+         </tr>
+         <tr class="tablerow1">
+            <td>
+               <b>Total</b>
+            </td>
+            <td align="right">
+               <b>61</b>
+            </td>
+         </tr>
+      </table>
+      <h1>Warnings</h1>
+      <p>Click on a warning row to see full context information.</p>
+      <h2>
+         <a name="Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1481');">
+            <td>
+               <span class="priority-2">ES</span>
+            </td>
+            <td>Comparison of String objects using == or != in com.example.careercontactapi.security.service.Auth0ManagementService.getPatchFormatterBody(EmployeeRequestModel)</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1481" style="display: none;">
+                  <a href="#ES_COMPARING_STRINGS_WITH_EQ">Bug type ES_COMPARING_STRINGS_WITH_EQ (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.service.Auth0ManagementService<br/>In method com.example.careercontactapi.security.service.Auth0ManagementService.getPatchFormatterBody(EmployeeRequestModel)<br/>Actual type String<br/>String constant ""<br/>Value loaded from email<br/>At Auth0ManagementService.java:[line 70]<br/>Another occurrence at Auth0ManagementService.java:[line 79]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1004');">
+            <td>
+               <span class="priority-2">PA</span>
+            </td>
+            <td>Primitive field com.example.careercontactapi.MailManagement.EmailServiceImpl.sender is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1004" style="display: none;">
+                  <a href="#PA_PUBLIC_PRIMITIVE_ATTRIBUTE">Bug type PA_PUBLIC_PRIMITIVE_ATTRIBUTE (click for details)</a>
+                  <br/>In class com.example.careercontactapi.MailManagement.EmailServiceImpl<br/>Field com.example.careercontactapi.MailManagement.EmailServiceImpl.sender<br/>At EmailServiceImpl.java:[line 99]</p>
+            </td>
+         </tr>
+      </table>
+      <h2>
+         <a name="Warnings_CORRECTNESS">Correctness Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1504');">
+            <td>
+               <span class="priority-1">RV</span>
+            </td>
+            <td>new Exception(String) not thrown in com.example.careercontactapi.security.service.Auth0ManagementService.addReviewEmployee(EmployeeRequestModel)</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1504" style="display: none;">
+                  <a href="#RV_EXCEPTION_NOT_THROWN">Bug type RV_EXCEPTION_NOT_THROWN (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.service.Auth0ManagementService<br/>In method com.example.careercontactapi.security.service.Auth0ManagementService.addReviewEmployee(EmployeeRequestModel)<br/>Called method new Exception(String)<br/>At Auth0ManagementService.java:[line 142]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1519');">
+            <td>
+               <span class="priority-1">RV</span>
+            </td>
+            <td>new Exception(String) not thrown in com.example.careercontactapi.security.service.Auth0ManagementService.updateReviewEmployee(EmployeeRequestModel, String)</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1519" style="display: none;">
+                  <a href="#RV_EXCEPTION_NOT_THROWN">Bug type RV_EXCEPTION_NOT_THROWN (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.service.Auth0ManagementService<br/>In method com.example.careercontactapi.security.service.Auth0ManagementService.updateReviewEmployee(EmployeeRequestModel, String)<br/>Called method new Exception(String)<br/>At Auth0ManagementService.java:[line 182]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1534');">
+            <td>
+               <span class="priority-1">RV</span>
+            </td>
+            <td>new Exception(String) not thrown in com.example.careercontactapi.security.service.Auth0ManagementService.updateUserInfo(UserRequestModel, String)</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1534" style="display: none;">
+                  <a href="#RV_EXCEPTION_NOT_THROWN">Bug type RV_EXCEPTION_NOT_THROWN (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.service.Auth0ManagementService<br/>In method com.example.careercontactapi.security.service.Auth0ManagementService.updateUserInfo(UserRequestModel, String)<br/>Called method new Exception(String)<br/>At Auth0ManagementService.java:[line 334]</p>
+            </td>
+         </tr>
+      </table>
+      <h2>
+         <a name="Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e672');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest.interests() may expose internal representation by returning JobMatchRequest.interests</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e672" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest<br/>In method com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest.interests()<br/>Field com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest.interests<br/>At JobMatchRequest.java:[line 8]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e688');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest.jobs() may expose internal representation by returning JobMatchRequest.jobs</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e688" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest<br/>In method com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest.jobs()<br/>Field com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest.jobs<br/>At JobMatchRequest.java:[line 8]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e758');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.JobMatchingManagement.businesslayer.RankedJob.reasons() may expose internal representation by returning RankedJob.reasons</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e758" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.businesslayer.RankedJob<br/>In method com.example.careercontactapi.JobMatchingManagement.businesslayer.RankedJob.reasons()<br/>Field com.example.careercontactapi.JobMatchingManagement.businesslayer.RankedJob.reasons<br/>At RankedJob.java:[line 6]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e811');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel.job() may expose internal representation by returning JobMatchItemModel.job</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e811" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel<br/>In method com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel.job()<br/>Field com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel.job<br/>At JobMatchItemModel.java:[line 8]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e827');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel.reasons() may expose internal representation by returning JobMatchItemModel.reasons</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e827" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel<br/>In method com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel.reasons()<br/>Field com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel.reasons<br/>At JobMatchItemModel.java:[line 8]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e879');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchResponseModel.matches() may expose internal representation by returning JobMatchResponseModel.matches</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e879" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchResponseModel<br/>In method com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchResponseModel.matches()<br/>Field com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchResponseModel.matches<br/>At JobMatchResponseModel.java:[line 9]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1017');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeDocument.pdf() may expose internal representation by returning ResumeDocument.pdf</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1017" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeDocument<br/>In method com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeDocument.pdf()<br/>Field com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeDocument.pdf<br/>At ResumeDocument.java:[line 7]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1069');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel.improvements() may expose internal representation by returning ResumeFeedbackResponseModel.improvements</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1069" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel<br/>In method com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel.improvements()<br/>Field com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel.improvements<br/>At ResumeFeedbackResponseModel.java:[line 6]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1085');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel.strengths() may expose internal representation by returning ResumeFeedbackResponseModel.strengths</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1085" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel<br/>In method com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel.strengths()<br/>Field com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel.strengths<br/>At ResumeFeedbackResponseModel.java:[line 6]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1228');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobResponseModel.job() may expose internal representation by returning SavedJobResponseModel.job</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1228" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobResponseModel<br/>In method com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobResponseModel.job()<br/>Field com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobResponseModel.job<br/>At SavedJobResponseModel.java:[line 12]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1262');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.UserManagement.datalayer.UserRole.getPermissions() may expose internal representation by returning UserRole.permissions</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1262" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.UserManagement.datalayer.UserRole<br/>In method com.example.careercontactapi.UserManagement.datalayer.UserRole.getPermissions()<br/>Field com.example.careercontactapi.UserManagement.datalayer.UserRole.permissions<br/>At UserRole.java:[line 37]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1314');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel.getPermissions() may expose internal representation by returning UserResponseModel.permissions</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1314" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel<br/>In method com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel.getPermissions()<br/>Field com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel.permissions<br/>At UserResponseModel.java:[line 19]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1568');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.security.usermodels.UserInfoResponseModel.getUser_metadata() may expose internal representation by returning UserInfoResponseModel.user_metadata</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1568" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.usermodels.UserInfoResponseModel<br/>In method com.example.careercontactapi.security.usermodels.UserInfoResponseModel.getUser_metadata()<br/>Field com.example.careercontactapi.security.usermodels.UserInfoResponseModel.user_metadata<br/>At UserInfoResponseModel.java:[line 15]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1638');">
+            <td>
+               <span class="priority-2">EI</span>
+            </td>
+            <td>com.example.careercontactapi.security.usermodels.UserResponseModel.getRoles() may expose internal representation by returning UserResponseModel.roles</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1638" style="display: none;">
+                  <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.usermodels.UserResponseModel<br/>In method com.example.careercontactapi.security.usermodels.UserResponseModel.getRoles()<br/>Field com.example.careercontactapi.security.usermodels.UserResponseModel.roles<br/>At UserResponseModel.java:[line 16]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e636');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobApplicationManagement.presentationlayer.AccountApplicationController(AccountApplicationService, UserService) may expose internal representation by storing an externally mutable object into AccountApplicationController.service</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e636" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobApplicationManagement.presentationlayer.AccountApplicationController<br/>In method new com.example.careercontactapi.JobApplicationManagement.presentationlayer.AccountApplicationController(AccountApplicationService, UserService)<br/>Field com.example.careercontactapi.JobApplicationManagement.presentationlayer.AccountApplicationController.service<br/>Local variable named service<br/>At AccountApplicationController.java:[line 16]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e654');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobApplicationManagement.presentationlayer.AccountApplicationController(AccountApplicationService, UserService) may expose internal representation by storing an externally mutable object into AccountApplicationController.userService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e654" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobApplicationManagement.presentationlayer.AccountApplicationController<br/>In method new com.example.careercontactapi.JobApplicationManagement.presentationlayer.AccountApplicationController(AccountApplicationService, UserService)<br/>Field com.example.careercontactapi.JobApplicationManagement.presentationlayer.AccountApplicationController.userService<br/>Local variable named userService<br/>At AccountApplicationController.java:[line 16]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e704');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest(ResumeDocument, List, List) may expose internal representation by storing an externally mutable object into JobMatchRequest.interests</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e704" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest<br/>In method new com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest(ResumeDocument, List, List)<br/>Field com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest.interests<br/>Local variable named interests<br/>At JobMatchRequest.java:[line 8]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e722');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest(ResumeDocument, List, List) may expose internal representation by storing an externally mutable object into JobMatchRequest.jobs</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e722" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest<br/>In method new com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest(ResumeDocument, List, List)<br/>Field com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchRequest.jobs<br/>Local variable named jobs<br/>At JobMatchRequest.java:[line 8]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e740');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchService(JobMatchGenerator, ResumeFeedbackService, ResumeService, JobPostingRepository, JobApplicationRepository, SavedJobRepository) may expose internal representation by storing an externally mutable object into JobMatchService.savedResumes</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e740" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchService<br/>In method new com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchService(JobMatchGenerator, ResumeFeedbackService, ResumeService, JobPostingRepository, JobApplicationRepository, SavedJobRepository)<br/>Field com.example.careercontactapi.JobMatchingManagement.businesslayer.JobMatchService.savedResumes<br/>Local variable named savedResumes<br/>At JobMatchService.java:[line 62]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e774');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobMatchingManagement.businesslayer.RankedJob(int, int, List) may expose internal representation by storing an externally mutable object into RankedJob.reasons</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e774" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.businesslayer.RankedJob<br/>In method new com.example.careercontactapi.JobMatchingManagement.businesslayer.RankedJob(int, int, List)<br/>Field com.example.careercontactapi.JobMatchingManagement.businesslayer.RankedJob.reasons<br/>Local variable named reasons<br/>At RankedJob.java:[line 6]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e792');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchController(JobMatchService, UserService) may expose internal representation by storing an externally mutable object into JobMatchController.userService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e792" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchController<br/>In method new com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchController(JobMatchService, UserService)<br/>Field com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchController.userService<br/>Local variable named userService<br/>At JobMatchController.java:[line 31]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e843');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel(JobPostingResponseModel, int, List) may expose internal representation by storing an externally mutable object into JobMatchItemModel.job</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e843" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel<br/>In method new com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel(JobPostingResponseModel, int, List)<br/>Field com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel.job<br/>Local variable named job<br/>At JobMatchItemModel.java:[line 8]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e861');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel(JobPostingResponseModel, int, List) may expose internal representation by storing an externally mutable object into JobMatchItemModel.reasons</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e861" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel<br/>In method new com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel(JobPostingResponseModel, int, List)<br/>Field com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchItemModel.reasons<br/>Local variable named reasons<br/>At JobMatchItemModel.java:[line 8]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e895');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchResponseModel(String, int, List) may expose internal representation by storing an externally mutable object into JobMatchResponseModel.matches</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e895" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchResponseModel<br/>In method new com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchResponseModel(String, int, List)<br/>Field com.example.careercontactapi.JobMatchingManagement.presentationlayer.JobMatchResponseModel.matches<br/>Local variable named matches<br/>At JobMatchResponseModel.java:[line 9]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e913');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController(JobPostingService, JobApplicationService, UserService, ResumeService) may expose internal representation by storing an externally mutable object into AccountJobPostingController.jobPostingService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e913" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController<br/>In method new com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController(JobPostingService, JobApplicationService, UserService, ResumeService)<br/>Field com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController.jobPostingService<br/>Local variable named jobPostingService<br/>At AccountJobPostingController.java:[line 30]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e931');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController(JobPostingService, JobApplicationService, UserService, ResumeService) may expose internal representation by storing an externally mutable object into AccountJobPostingController.resumeService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e931" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController<br/>In method new com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController(JobPostingService, JobApplicationService, UserService, ResumeService)<br/>Field com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController.resumeService<br/>Local variable named resumeService<br/>At AccountJobPostingController.java:[line 30]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e949');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController(JobPostingService, JobApplicationService, UserService, ResumeService) may expose internal representation by storing an externally mutable object into AccountJobPostingController.userService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e949" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController<br/>In method new com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController(JobPostingService, JobApplicationService, UserService, ResumeService)<br/>Field com.example.careercontactapi.JobPostingManagement.presentationlayer.AccountJobPostingController.userService<br/>Local variable named userService<br/>At AccountJobPostingController.java:[line 30]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e967');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobPostingManagement.presentationlayer.JobPostingController(JobPostingService, JobApplicationService, UserService) may expose internal representation by storing an externally mutable object into JobPostingController.jobPostingService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e967" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobPostingManagement.presentationlayer.JobPostingController<br/>In method new com.example.careercontactapi.JobPostingManagement.presentationlayer.JobPostingController(JobPostingService, JobApplicationService, UserService)<br/>Field com.example.careercontactapi.JobPostingManagement.presentationlayer.JobPostingController.jobPostingService<br/>Local variable named jobPostingService<br/>At JobPostingController.java:[line 22]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e985');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.JobPostingManagement.presentationlayer.JobPostingController(JobPostingService, JobApplicationService, UserService) may expose internal representation by storing an externally mutable object into JobPostingController.userService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e985" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.JobPostingManagement.presentationlayer.JobPostingController<br/>In method new com.example.careercontactapi.JobPostingManagement.presentationlayer.JobPostingController(JobPostingService, JobApplicationService, UserService)<br/>Field com.example.careercontactapi.JobPostingManagement.presentationlayer.JobPostingController.userService<br/>Local variable named userService<br/>At JobPostingController.java:[line 22]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1033');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeDocument(String, byte[], String) may expose internal representation by storing an externally mutable object into ResumeDocument.pdf</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1033" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeDocument<br/>In method new com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeDocument(String, byte[], String)<br/>Field com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeDocument.pdf<br/>Local variable named pdf<br/>At ResumeDocument.java:[line 7]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1051');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeFeedbackService(ResumeFeedbackGenerator, ResumeService) may expose internal representation by storing an externally mutable object into ResumeFeedbackService.resumeService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1051" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeFeedbackService<br/>In method new com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeFeedbackService(ResumeFeedbackGenerator, ResumeService)<br/>Field com.example.careercontactapi.ResumeFeedbackManagement.businesslayer.ResumeFeedbackService.resumeService<br/>Local variable named resumeService<br/>At ResumeFeedbackService.java:[line 35]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1101');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel(String, String, List, List) may expose internal representation by storing an externally mutable object into ResumeFeedbackResponseModel.improvements</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1101" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel<br/>In method new com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel(String, String, List, List)<br/>Field com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel.improvements<br/>Local variable named improvements<br/>At ResumeFeedbackResponseModel.java:[line 6]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1119');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel(String, String, List, List) may expose internal representation by storing an externally mutable object into ResumeFeedbackResponseModel.strengths</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1119" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel<br/>In method new com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel(String, String, List, List)<br/>Field com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.ResumeFeedbackResponseModel.strengths<br/>Local variable named strengths<br/>At ResumeFeedbackResponseModel.java:[line 6]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1137');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.SavedResumeFeedbackController(ResumeFeedbackService, UserService) may expose internal representation by storing an externally mutable object into SavedResumeFeedbackController.userService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1137" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.SavedResumeFeedbackController<br/>In method new com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.SavedResumeFeedbackController(ResumeFeedbackService, UserService)<br/>Field com.example.careercontactapi.ResumeFeedbackManagement.presentationlayer.SavedResumeFeedbackController.userService<br/>Local variable named userService<br/>At SavedResumeFeedbackController.java:[line 27]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1155');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.ResumeManagement.presentationlayer.ResumeController(ResumeService, UserService) may expose internal representation by storing an externally mutable object into ResumeController.resumeService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1155" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.ResumeManagement.presentationlayer.ResumeController<br/>In method new com.example.careercontactapi.ResumeManagement.presentationlayer.ResumeController(ResumeService, UserService)<br/>Field com.example.careercontactapi.ResumeManagement.presentationlayer.ResumeController.resumeService<br/>Local variable named resumeService<br/>At ResumeController.java:[line 23]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1173');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.ResumeManagement.presentationlayer.ResumeController(ResumeService, UserService) may expose internal representation by storing an externally mutable object into ResumeController.userService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1173" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.ResumeManagement.presentationlayer.ResumeController<br/>In method new com.example.careercontactapi.ResumeManagement.presentationlayer.ResumeController(ResumeService, UserService)<br/>Field com.example.careercontactapi.ResumeManagement.presentationlayer.ResumeController.userService<br/>Local variable named userService<br/>At ResumeController.java:[line 23]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1192');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobController(SavedJobService, UserService) may expose internal representation by storing an externally mutable object into SavedJobController.savedJobService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1192" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobController<br/>In method new com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobController(SavedJobService, UserService)<br/>Field com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobController.savedJobService<br/>Local variable named savedJobService<br/>At SavedJobController.java:[line 35]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1210');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobController(SavedJobService, UserService) may expose internal representation by storing an externally mutable object into SavedJobController.userService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1210" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobController<br/>In method new com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobController(SavedJobService, UserService)<br/>Field com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobController.userService<br/>Local variable named userService<br/>At SavedJobController.java:[line 36]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1244');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobResponseModel(Integer, LocalDateTime, JobPostingResponseModel, boolean) may expose internal representation by storing an externally mutable object into SavedJobResponseModel.job</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1244" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobResponseModel<br/>In method new com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobResponseModel(Integer, LocalDateTime, JobPostingResponseModel, boolean)<br/>Field com.example.careercontactapi.SavedJobManagement.presentationlayer.SavedJobResponseModel.job<br/>Local variable named job<br/>At SavedJobResponseModel.java:[line 12]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1278');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.UserManagement.datalayer.UserRoleSchemaMigration(JdbcTemplate) may expose internal representation by storing an externally mutable object into UserRoleSchemaMigration.jdbcTemplate</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1278" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.UserManagement.datalayer.UserRoleSchemaMigration<br/>In method new com.example.careercontactapi.UserManagement.datalayer.UserRoleSchemaMigration(JdbcTemplate)<br/>Field com.example.careercontactapi.UserManagement.datalayer.UserRoleSchemaMigration.jdbcTemplate<br/>Local variable named jdbcTemplate<br/>At UserRoleSchemaMigration.java:[line 20]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1296');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.UserManagement.presentationlayer.UserController(UserService, Auth0PasswordService) may expose internal representation by storing an externally mutable object into UserController.userService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1296" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.UserManagement.presentationlayer.UserController<br/>In method new com.example.careercontactapi.UserManagement.presentationlayer.UserController(UserService, Auth0PasswordService)<br/>Field com.example.careercontactapi.UserManagement.presentationlayer.UserController.userService<br/>Local variable named userService<br/>At UserController.java:[line 21]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1330');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel(String, String, String, String, UserRole, List) may expose internal representation by storing an externally mutable object into UserResponseModel.permissions</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1330" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel<br/>In method new com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel(String, String, String, String, UserRole, List)<br/>Field com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel.permissions<br/>Local variable named permissions<br/>At UserResponseModel.java:[line 12]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1348');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel.setPermissions(List) may expose internal representation by storing an externally mutable object into UserResponseModel.permissions</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1348" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel<br/>In method com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel.setPermissions(List)<br/>Field com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel.permissions<br/>Local variable named permissions<br/>At UserResponseModel.java:[line 9]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1366');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel$UserResponseModelBuilder.permissions(List) may expose internal representation by storing an externally mutable object into UserResponseModel$UserResponseModelBuilder.permissions</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1366" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel$UserResponseModelBuilder<br/>In method com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel$UserResponseModelBuilder.permissions(List)<br/>Field com.example.careercontactapi.UserManagement.presentationlayer.UserResponseModel$UserResponseModelBuilder.permissions<br/>Local variable named permissions<br/>At UserResponseModel.java:[line 10]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1385');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.security.SecurityController(Auth0LoginService, Auth0ManagementService, UserService, String) may expose internal representation by storing an externally mutable object into SecurityController.auth0ManagementService</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1385" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.SecurityController<br/>In method new com.example.careercontactapi.security.SecurityController(Auth0LoginService, Auth0ManagementService, UserService, String)<br/>Field com.example.careercontactapi.security.SecurityController.auth0ManagementService<br/>Local variable named auth0ManagementService<br/>At SecurityController.java:[line 53]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1403');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.security.SecurityController(Auth0LoginService, Auth0ManagementService, UserService, String) may expose internal representation by storing an externally mutable object into SecurityController.userService</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1403" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.SecurityController<br/>In method new com.example.careercontactapi.security.SecurityController(Auth0LoginService, Auth0ManagementService, UserService, String)<br/>Field com.example.careercontactapi.security.SecurityController.userService<br/>Local variable named userService<br/>At SecurityController.java:[line 54]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1549');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.security.service.Auth0PasswordService(String, Auth0ManagementService) may expose internal representation by storing an externally mutable object into Auth0PasswordService.management</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1549" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.service.Auth0PasswordService<br/>In method new com.example.careercontactapi.security.service.Auth0PasswordService(String, Auth0ManagementService)<br/>Field com.example.careercontactapi.security.service.Auth0PasswordService.management<br/>Local variable named management<br/>At Auth0PasswordService.java:[line 28]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1584');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.security.usermodels.UserInfoResponseModel(String, String, String, String, HashMap) may expose internal representation by storing an externally mutable object into UserInfoResponseModel.user_metadata</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1584" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.usermodels.UserInfoResponseModel<br/>In method new com.example.careercontactapi.security.usermodels.UserInfoResponseModel(String, String, String, String, HashMap)<br/>Field com.example.careercontactapi.security.usermodels.UserInfoResponseModel.user_metadata<br/>Local variable named user_metadata<br/>At UserInfoResponseModel.java:[line 7]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1602');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.careercontactapi.security.usermodels.UserInfoResponseModel.setUser_metadata(HashMap) may expose internal representation by storing an externally mutable object into UserInfoResponseModel.user_metadata</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1602" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.usermodels.UserInfoResponseModel<br/>In method com.example.careercontactapi.security.usermodels.UserInfoResponseModel.setUser_metadata(HashMap)<br/>Field com.example.careercontactapi.security.usermodels.UserInfoResponseModel.user_metadata<br/>Local variable named user_metadata<br/>At UserInfoResponseModel.java:[line 6]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1620');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.careercontactapi.security.usermodels.UserInfoResponseModel$UserInfoResponseModelBuilder.user_metadata(HashMap) may expose internal representation by storing an externally mutable object into UserInfoResponseModel$UserInfoResponseModelBuilder.user_metadata</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1620" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.usermodels.UserInfoResponseModel$UserInfoResponseModelBuilder<br/>In method com.example.careercontactapi.security.usermodels.UserInfoResponseModel$UserInfoResponseModelBuilder.user_metadata(HashMap)<br/>Field com.example.careercontactapi.security.usermodels.UserInfoResponseModel$UserInfoResponseModelBuilder.user_metadata<br/>Local variable named user_metadata<br/>At UserInfoResponseModel.java:[line 8]</p>
+            </td>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1654');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>new com.example.careercontactapi.security.usermodels.UserResponseModel(String, String, List) may expose internal representation by storing an externally mutable object into UserResponseModel.roles</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1654" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.usermodels.UserResponseModel<br/>In method new com.example.careercontactapi.security.usermodels.UserResponseModel(String, String, List)<br/>Field com.example.careercontactapi.security.usermodels.UserResponseModel.roles<br/>Local variable named roles<br/>At UserResponseModel.java:[line 11]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1672');">
+            <td>
+               <span class="priority-2">EI2</span>
+            </td>
+            <td>com.example.careercontactapi.security.usermodels.UserResponseModel.setRoles(List) may expose internal representation by storing an externally mutable object into UserResponseModel.roles</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1672" style="display: none;">
+                  <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.usermodels.UserResponseModel<br/>In method com.example.careercontactapi.security.usermodels.UserResponseModel.setRoles(List)<br/>Field com.example.careercontactapi.security.usermodels.UserResponseModel.roles<br/>Local variable named roles<br/>At UserResponseModel.java:[line 10]</p>
+            </td>
+         </tr>
+      </table>
+      <h2>
+         <a name="Warnings_PERFORMANCE">Performance Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1421');">
+            <td>
+               <span class="priority-2">SS</span>
+            </td>
+            <td>Unread field: com.example.careercontactapi.security.filters.ResponseHeaderFilter.frontendDomain; should this field be static?</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1421" style="display: none;">
+                  <a href="#SS_SHOULD_BE_STATIC">Bug type SS_SHOULD_BE_STATIC (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.filters.ResponseHeaderFilter<br/>Field com.example.careercontactapi.security.filters.ResponseHeaderFilter.frontendDomain<br/>At ResponseHeaderFilter.java:[line 18]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1450');">
+            <td>
+               <span class="priority-2">SS</span>
+            </td>
+            <td>Unread field: com.example.careercontactapi.security.service.Auth0LoginService.frontendDomain; should this field be static?</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1450" style="display: none;">
+                  <a href="#SS_SHOULD_BE_STATIC">Bug type SS_SHOULD_BE_STATIC (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.service.Auth0LoginService<br/>Field com.example.careercontactapi.security.service.Auth0LoginService.frontendDomain<br/>At Auth0LoginService.java:[line 24]</p>
+            </td>
+         </tr>
+      </table>
+      <h2>
+         <a name="Warnings_STYLE">Dodgy code Warnings</a>
+      </h2>
+      <table class="warningtable" width="100%" cellspacing="0">
+         <tr class="tableheader">
+            <th align="left">Code</th>
+            <th align="left">Warning</th>
+         </tr>
+         <tr class="tablerow1" onclick="toggleRow('d1e1434');">
+            <td>
+               <span class="priority-2">DLS</span>
+            </td>
+            <td>Dead store to authentication in com.example.careercontactapi.security.service.Auth0LoginService.getVoidResponseEntity(OidcUser)</td>
+         </tr>
+         <tr class="detailrow1">
+            <td/>
+            <td>
+               <p id="d1e1434" style="display: none;">
+                  <a href="#DLS_DEAD_LOCAL_STORE">Bug type DLS_DEAD_LOCAL_STORE (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.service.Auth0LoginService<br/>In method com.example.careercontactapi.security.service.Auth0LoginService.getVoidResponseEntity(OidcUser)<br/>Local variable named authentication<br/>At Auth0LoginService.java:[line 37]</p>
+            </td>
+         </tr>
+         <tr class="tablerow0" onclick="toggleRow('d1e1463');">
+            <td>
+               <span class="priority-2">DLS</span>
+            </td>
+            <td>Dead store to employees in com.example.careercontactapi.security.service.Auth0ManagementService.getReviewEmployees()</td>
+         </tr>
+         <tr class="detailrow0">
+            <td/>
+            <td>
+               <p id="d1e1463" style="display: none;">
+                  <a href="#DLS_DEAD_LOCAL_STORE">Bug type DLS_DEAD_LOCAL_STORE (click for details)</a>
+                  <br/>In class com.example.careercontactapi.security.service.Auth0ManagementService<br/>In method com.example.careercontactapi.security.service.Auth0ManagementService.getReviewEmployees()<br/>Local variable named employees<br/>At Auth0ManagementService.java:[line 189]</p>
+            </td>
+         </tr>
+      </table>
+      <h1>
+         <a name="Details">Details</a>
+      </h1>
+      <h2>
+         <a name="DLS_DEAD_LOCAL_STORE">DLS_DEAD_LOCAL_STORE: Dead store to local variable</a>
+      </h2>
+
+<p>
+This instruction assigns a value to a local variable,
+but the value is not read or used in any subsequent instruction.
+Often, this indicates an error, because the value computed is never
+used.
+</p>
+<p>
+Note that Sun's javac compiler often generates dead stores for
+final local variables. Because SpotBugs is a bytecode-based tool,
+there is no easy way to eliminate these false positives.
+</p>
+
+    <h2>
+         <a name="EI_EXPOSE_REP">EI_EXPOSE_REP: May expose internal representation by returning reference to mutable object</a>
+      </h2>
+
+  <p> Returning a reference to a mutable object value stored in one of the object's fields
+  exposes the internal representation of the object.&nbsp;
+   If instances
+   are accessed by untrusted code, and unchecked changes to
+   the mutable object would compromise security or other
+   important properties, you will need to do something different.
+  Returning a new copy of the object is better approach in many situations.</p>
+
+    <h2>
+         <a name="EI_EXPOSE_REP2">EI_EXPOSE_REP2: May expose internal representation by incorporating reference to mutable object</a>
+      </h2>
+
+  <p> This code stores a reference to an externally mutable object into the
+  internal representation of the object.&nbsp;
+   If instances
+   are accessed by untrusted code, and unchecked changes to
+   the mutable object would compromise security or other
+   important properties, you will need to do something different.
+  Storing a copy of the object is better approach in many situations.</p>
+
+    <h2>
+         <a name="ES_COMPARING_STRINGS_WITH_EQ">ES_COMPARING_STRINGS_WITH_EQ: Comparison of String objects using == or !=</a>
+      </h2>
+
+  <p>This code compares <code>java.lang.String</code> objects for reference
+equality using the == or != operators.
+Unless both strings are either constants in a source file, or have been
+interned using the <code>String.intern()</code> method, the same string
+value may be represented by two different String objects. Consider
+using the <code>equals(Object)</code> method instead.</p>
+
+    <h2>
+         <a name="PA_PUBLIC_PRIMITIVE_ATTRIBUTE">PA_PUBLIC_PRIMITIVE_ATTRIBUTE: Primitive field is public</a>
+      </h2>
+      
+    <p>
+    <a href="https://wiki.sei.cmu.edu/confluence/display/java/OBJ01-J.+Limit+accessibility+of+fields">SEI CERT rule OBJ01-J</a> requires that accessibility to fields must be limited.
+    Otherwise, the values of the fields may be manipulated from outside the class, which may be unexpected or
+    undesired behaviour.
+    In general, requiring that no fields are allowed to be public is overkill and unrealistic. Even
+    the rule mentions that final fields may be public. Besides final fields, there may be other
+    usages for public fields: some public fields may serve as "flags" that affect the behavior of
+    the class. Such flag fields are expected to be read by the current instance (or the current
+    class, in case of static fields), but written by others. If a field is both written by the
+    methods of the current instance (or the current class, in case of static fields) and from the
+    outside, the code is suspicious. Consider making these fields private and provide appropriate
+    setters, if necessary. Please note that constructors, initializers and finalizers are
+    exceptions, if only they write the field inside the class, the field is not considered as
+    written by the class itself.</p>
+    
+    <h2>
+         <a name="RV_EXCEPTION_NOT_THROWN">RV_EXCEPTION_NOT_THROWN: Exception created and dropped rather than thrown</a>
+      </h2>
+
+   <p> This code creates an exception (or error) object, but doesn't do anything with it. For example,
+something like </p>
+<pre><code>if (x &lt; 0) {
+    new IllegalArgumentException("x must be nonnegative");
+}
+</code></pre>
+<p>It was probably the intent of the programmer to throw the created exception:</p>
+<pre><code>if (x &lt; 0) {
+    throw new IllegalArgumentException("x must be nonnegative");
+}
+</code></pre>
+
+    <h2>
+         <a name="SS_SHOULD_BE_STATIC">SS_SHOULD_BE_STATIC: Unread field: should this field be static?</a>
+      </h2>
+
+  <p> This class contains an instance final field that
+   is initialized to a compile-time static value.
+   Consider making the field static.</p>
+
+    </body>
+</html>
