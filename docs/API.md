@@ -875,13 +875,63 @@ Possible errors:
 | `503 Service Unavailable` | The API key is missing or was rejected. |
 | `504 Gateway Timeout` | The AI service did not answer in time. |
 
-## AI job matching endpoint
 
-### Get job postings matched to the user's CV
+## Notification endpoints
+
+### Get user notifications
 
 **Request**
 
 ```http
+GET /api/v1/notifications
+```
+
+**Purpose**
+
+Retrieves the unread notifications associated with `userId`.
+
+**Body**
+
+None
+
+**Returns**
+
+`200 OK` with a List of `UserInfoResponseModel` JSON objects:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | integer | id of the notification |
+| `userId` | string | Auth0 user identifier. |
+| `jobName` | string | Name of the associated job. |
+| `jobPostingId` | integer | Id of the associated job. |
+| `notificationType` | string | Type of notification being sent (used for the display message). |
+| `date_sent` | timestamp | Time the notification was created. |
+|  `read` | boolean | Whether or not the notification has been read |
+
+### Marking notifications as read
+
+**Request**
+
+```http
+PUT /api/v1/notifications
+```
+
+**Purpose**
+
+Updates all current unread notifications of the user to mark them as `read`.
+
+**Body**
+
+None
+
+**Returns**
+
+`201 CREATED`
+
+## AI job matching endpoint
+
+### Get job postings matched to the user's CV
+
 GET /api/v1/job-postings/matches
 GET /api/v1/job-postings/matches?resumeId={resumeId}
 ```
