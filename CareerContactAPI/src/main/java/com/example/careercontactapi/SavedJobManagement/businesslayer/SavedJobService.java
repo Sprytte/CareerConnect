@@ -50,7 +50,24 @@ public class SavedJobService {
     }
 
     /** Saving is idempotent: saving a job twice keeps the original entry. */
-    @Transactional
+
+    @Transactional(readOnly = true)
+public SavedJobResponseModel getSavedJob(String authenticatedUserId, Integer jobId) {
+    requireAuthenticated(authenticatedUserId);
+    requireJobId(jobId);
+
+    SavedJob saved = savedJobs
+            .findByUserIdAndJobPostingId(authenticatedUserId, jobId)
+            .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Saved job with id " + jobId + " not found"
+            ));
+
+    JobPosting posting = postings.findById(jobId).orElse(null);
+
+    return toResponse(saved, posting);
+}
+@Transactional
     public SavedJobResponseModel saveJob(String authenticatedUserId, Integer jobId) {
         requireAuthenticated(authenticatedUserId);
         requireJobId(jobId);
@@ -95,10 +112,13 @@ public class SavedJobService {
     }
 
     private void requireJobId(Integer jobId) {
-        if (jobId == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A jobId is required");
-        }
+    if (jobId == null || jobId <= 0) {
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "A valid jobId is required"
+        );
     }
+}
 
     private SavedJobResponseModel toResponse(SavedJob saved, JobPosting posting) {
         return new SavedJobResponseModel(
